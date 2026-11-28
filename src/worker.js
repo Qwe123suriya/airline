@@ -7,6 +7,9 @@
 //   GET  /admin/join     ask to become an admin: pick a name and your own password; the developer approves it on /admin
 //                        and gives you a number (01, 02 ...). Only a slow salted hash of the password is stored
 //                        (PBKDF2, mixed with a secret derived from ADMIN_KEY), never the password itself.
+//   GET  /admin/roster.json  read-only list of admins (number, name, status, dates; never any password or hash) for the
+//                        Google Sheet "รายชื่อแอดมิน" to pull. Needs header "Authorization: Bearer <ROSTER_KEY>"
+//                        (a separate secret in Cloudflare): a leaked ROSTER_KEY shows the list but cannot sign in or change anything.
 // Everything else is served from the static assets (the game).
 const CATS = ["bug", "idea", "balance", "other"];
 const MAX_LEN = 1000, PER_HOUR = 5;
@@ -183,6 +186,15 @@ async function adminJoin(req, env, url) {
   await env.DB.prepare("INSERT INTO admins (name,salt,hash,status,t,iph) VALUES (?,?,?,'pending',?,?)").bind(name, salt, await pwHash(env, pw, salt), now, iph).run();
   return joinPage("", `คำขอของ ${name} ถึงผู้พัฒนาแล้ว`);
 }
+async function adminRoster(req, env) {
+  if (!env.ROSTER_KEY || !env.DB) return json({ok: false, error: "ROSTER_KEY not set"}, 503);
+  const auth = req.headers.get("authorization") || "", tok = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  if (!tok || !sameStr(tok, env.ROSTER_KEY.trim())) return json({ok: false, error: "unauthorized"}, 401);
+  await ensure(env.DB);
+  const day = t => t ? new Date(t + 7 * 3600e3).toISOString().slice(0, 16).replace("T", " ") : "";
+  const rows = (await env.DB.prepare("SELECT id,name,status,t,ok,last FROM admins ORDER BY id").all()).results || [];
+  return json({ok: true, at: day(Date.now()), admins: rows.map(a => ({no: adminNo(a.id), name: a.name, status: a.status, requested: day(a.t), approved: day(a.ok), last: day(a.last)}))});
+}
 async function admin(req, env, url) {
   if (!env.ADMIN_KEY) return loginPage("ยังไม่ได้ตั้ง ADMIN_KEY ใน Cloudflare", 503);
   if (url.searchParams.has("key")) return Response.redirect(url.origin + "/admin", 303);   // old links with the key: drop it, never use it
@@ -254,6 +266,7 @@ export default {
       if (url.pathname === "/api/ping" && req.method === "POST") return await postPing(req, env);
       if (url.pathname === "/admin/login") return await adminLogin(req, env, url);
       if (url.pathname === "/admin/join") return await adminJoin(req, env, url);
+      if (url.pathname === "/admin/roster.json") return await adminRoster(req, env);
       if (url.pathname === "/admin" || url.pathname === "/admin/logout") return await admin(req, env, url);
     } catch (e) { return json({ok: false, error: "เซิร์ฟเวอร์ขัดข้อง"}, 500) }
     // test server (STAGE=test): keep it out of search engines
