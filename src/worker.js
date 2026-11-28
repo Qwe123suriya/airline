@@ -157,9 +157,9 @@ input{background:#0f1825;color:#e5ecf5;border:1px solid #28394f;border-radius:10
 ${ok ? `<div class="box"><h2 style="margin:0">✅ ส่งคำขอแล้ว</h2><div class="g">${esc(ok)}</div><div class="s">ผู้พัฒนาจะอนุมัติแล้วบอกเลขแอดมินให้ ใช้เลขนั้นกับรหัสที่ตั้งไว้เข้าสู่ระบบ</div><a href="/admin">ไปหน้าเข้าสู่ระบบ ›</a></div>`
 : `<form method="post" action="/admin/join"><h2 style="margin:0">🙋 ขอเป็นแอดมิน</h2>${msg ? `<div class="e">${esc(msg)}</div>` : ""}
 <input name="name" placeholder="ชื่อของคุณ" maxlength="30" required autocomplete="username">
-<input type="password" name="pw" placeholder="ตั้งรหัสเอง (อย่างน้อย 10 ตัว)" minlength="10" maxlength="100" required autocomplete="new-password">
-<input type="password" name="pw2" placeholder="ใส่รหัสอีกครั้ง" minlength="10" maxlength="100" required autocomplete="new-password"><button>ส่งคำขอ</button>
-<div class="s">เว็บแปลงรหัสเป็นรหัสคอมพิวเตอร์ด้วยสูตรของเว็บก่อนเก็บ ไม่มีใครเห็นรหัสจริง รวมถึงผู้พัฒนา · ถ้าลืมรหัสต้องขอใหม่</div><a href="/admin" style="font-size:14px">‹ กลับ</a></form>`}</body></html>`, status);
+<input type="password" name="pw" placeholder="ตั้งรหัสเอง (อย่างน้อย 8 ตัว มีตัวอักษรพิเศษ)" minlength="8" maxlength="100" required autocomplete="new-password">
+<input type="password" name="pw2" placeholder="ใส่รหัสอีกครั้ง" minlength="8" maxlength="100" required autocomplete="new-password"><button>ส่งคำขอ</button>
+<div class="s">รหัสอย่างน้อย 8 ตัว และมีตัวอักษรพิเศษอย่างน้อย 1 ตัว (เช่น ! @ # $ % _ - .) · เว็บแปลงรหัสเป็นรหัสคอมพิวเตอร์ด้วยสูตรของเว็บก่อนเก็บ ไม่มีใครเห็นรหัสจริง รวมถึงผู้พัฒนา · ถ้าลืมรหัสต้องขอใหม่</div><a href="/admin" style="font-size:14px">‹ กลับ</a></form>`}</body></html>`, status);
 }
 async function adminJoin(req, env, url) {
   if (!env.ADMIN_KEY || !env.DB) return joinPage("ระบบยังไม่พร้อม", null, 503);
@@ -168,7 +168,9 @@ async function adminJoin(req, env, url) {
   await ensure(env.DB);
   const f = await req.formData(), name = String(f.get("name") || "").replace(/\s+/g, " ").trim(), pw = String(f.get("pw") || ""), pw2 = String(f.get("pw2") || "");
   if (name.length < 2 || name.length > 30 || /^\d+$/.test(name) || /[<>"']/.test(name)) return joinPage("ชื่อต้องยาว 2–30 ตัว ไม่ใช่ตัวเลขล้วน และไม่มีเครื่องหมาย < > \" '", null, 400);
-  if (pw.length < 10 || pw.length > 100) return joinPage("รหัสต้องยาว 10–100 ตัว", null, 400);
+  if (pw.length < 8 || pw.length > 100) return joinPage("รหัสต้องยาว 8–100 ตัว", null, 400);
+  // at least one special character: anything that is not a letter, a digit or a space (! @ # $ % _ - . etc.)
+  if (!/[^\p{L}\p{M}\p{N}\s]/u.test(pw)) return joinPage("รหัสต้องมีตัวอักษรพิเศษอย่างน้อย 1 ตัว เช่น ! @ # $ % _ - .", null, 400);
   if (pw !== pw2) return joinPage("รหัสสองช่องไม่ตรงกัน", null, 400);
   if (sameStr(pw, env.ADMIN_KEY)) return joinPage("ใช้รหัสนี้ไม่ได้ ตั้งรหัสอื่น", null, 400);
   const iph = await ipHash(req.headers.get("cf-connecting-ip") || "x"), now = Date.now();
