@@ -133,7 +133,8 @@ async function adminLogin(req, env, url) {
   if (fails >= FAIL_MAX) return loginPage("ใส่รหัสผิดหลายครั้ง ระบบล็อกไว้ 15 นาที ลองใหม่ภายหลัง", 429);
   const f = await req.formData(), key = String(f.get("key") || ""), whoIn = String(f.get("who") || "").trim();
   let who = null;
-  if (!whoIn && sameStr(key, env.ADMIN_KEY)) who = "dev";
+  // spaces or a line break pasted around the key (in Cloudflare or in the box) do not count
+  if (!whoIn && sameStr(key.trim(), env.ADMIN_KEY.trim())) who = "dev";
   else if (whoIn) {
     const a = /^\d{1,4}$/.test(whoIn) ? await env.DB.prepare("SELECT * FROM admins WHERE id=? AND status='active'").bind(+whoIn).first()
                                        : await env.DB.prepare("SELECT * FROM admins WHERE name=? AND status='active'").bind(whoIn).first();
