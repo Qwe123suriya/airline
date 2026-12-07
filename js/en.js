@@ -3084,5 +3084,9 @@ var EN_DICT={
 "27 พ.ย. 2569":"27 Nov 2026",
 "แท็บบริษัท: กล่องเรตติ้งใหม่ (ภาพรวมทางซ้าย ดาวแต่ละด้านทางขวา) · ความคิดเห็นเป็นการ์ดเรียงเป็นตาราง แต่ละใบมีดาวของตัวเอง":"Company tab: new rating box (overall on the left, stars for each part on the right) · reviews are cards in a grid, each with its own stars",
 "ปรับความยากของคู่แข่งย้ายไปอยู่ที่ ⚙️ ตั้งค่า → การเล่น อย่างเดียว":"Rival difficulty is now only in ⚙️ Settings → Gameplay",
-"เกมช่วงท้ายเร็วขึ้น: คำนวณแต่ละวันเร็วขึ้นราว 40–55% (200 เส้นทางเร็วขึ้นกว่าเท่าตัว) ผลการเล่นเหมือนเดิมทุกตัวเลข · หน้าหลักอัปเดตตัวเลขเร็วขึ้นมากเมื่อมีเครื่องบินเยอะ ลดอาการกระตุกตอนเร่งเวลา":"Faster late game: each day is computed about 40–55% faster (over twice as fast at 200 routes) with exactly the same results · the home screen updates much faster with a big fleet, less stutter at high speed"
+"เกมช่วงท้ายเร็วขึ้น: คำนวณแต่ละวันเร็วขึ้นราว 40–55% (200 เส้นทางเร็วขึ้นกว่าเท่าตัว) ผลการเล่นเหมือนเดิมทุกตัวเลข · หน้าหลักอัปเดตตัวเลขเร็วขึ้นมากเมื่อมีเครื่องบินเยอะ ลดอาการกระตุกตอนเร่งเวลา":"Faster late game: each day is computed about 40–55% faster (over twice as fast at 200 routes) with exactly the same results · the home screen updates much faster with a big fleet, less stutter at high speed",
+"7 ธ.ค. 2569":"7 Dec 2026",
+"พับหรือกางทุกกลุ่ม":"Fold or unfold every group",
+"↕ พับ/กาง":"↕ Fold/unfold",
+"ฝูงบินและเรือ: กดหัวกลุ่มเพื่อพับหรือกางได้ (จอดว่าง · สำรอง · ซ่อม · ทำงาน) เครื่องที่ทำงานแบ่งกลุ่มตามเส้นทาง ฝูงใหญ่เริ่มแบบพับไว้ เลื่อนหาง่ายขึ้น · ปุ่ม ↕ พับ/กาง ทุกกลุ่มในครั้งเดียว · เกมจำว่าพับกลุ่มไหนไว้":"Fleet and ships: tap a group header to fold or unfold it (parked · reserve · workshop · working); working aircraft are grouped by route and big fleets start folded, so less scrolling · ↕ Fold/unfold every group at once · the game remembers which groups you folded"
 };

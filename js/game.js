@@ -539,8 +539,9 @@ const RIVALS=[_T("นภาคราม แอร์ไลน์"),_T("โกล
 /* 🧪 Test server (test.skyseatycoon.com): new versions go here first. It shows a badge and has an admin panel for
    testing (money, skip days, unlock everything). The live site never shows either. Saves are separate (other domain). */
 const IS_TEST=/^test\./.test(location.hostname)||/airline-test/.test(location.hostname)||(!/^https?:$/.test(location.protocol)||location.hostname==="localhost")&&/[?&]stage=test/.test(location.search);
-const GAME_VERSION="1.70";
+const GAME_VERSION="1.71";
 const CHANGELOG=[
+ ["1.71",_T("7 ธ.ค. 2569"),[_T("ฝูงบินและเรือ: กดหัวกลุ่มเพื่อพับหรือกางได้ (จอดว่าง · สำรอง · ซ่อม · ทำงาน) เครื่องที่ทำงานแบ่งกลุ่มตามเส้นทาง ฝูงใหญ่เริ่มแบบพับไว้ เลื่อนหาง่ายขึ้น · ปุ่ม ↕ พับ/กาง ทุกกลุ่มในครั้งเดียว · เกมจำว่าพับกลุ่มไหนไว้")]],
  ["1.70",_T("27 พ.ย. 2569"),[_T("เกมช่วงท้ายเร็วขึ้น: คำนวณแต่ละวันเร็วขึ้นราว 40–55% (200 เส้นทางเร็วขึ้นกว่าเท่าตัว) ผลการเล่นเหมือนเดิมทุกตัวเลข · หน้าหลักอัปเดตตัวเลขเร็วขึ้นมากเมื่อมีเครื่องบินเยอะ ลดอาการกระตุกตอนเร่งเวลา")]],
  ["1.69",_T("27 พ.ย. 2569"),[_T("แท็บบริษัท: กล่องเรตติ้งใหม่ (ภาพรวมทางซ้าย ดาวแต่ละด้านทางขวา) · ความคิดเห็นเป็นการ์ดเรียงเป็นตาราง แต่ละใบมีดาวของตัวเอง"),_T("ปรับความยากของคู่แข่งย้ายไปอยู่ที่ ⚙️ ตั้งค่า → การเล่น อย่างเดียว")]],
  ["1.68",_T("26 พ.ย. 2569"),[_T("หน้าตาเกมสดใสขึ้น: พื้นหลังไล่สี การ์ดมีเงาและมุมโค้ง ปุ่มนูนกดแล้วยุบ แถบเมนูด้านล่างโค้งมน · กล่องตัวเลขวันนี้มีสีและไอคอนแยกกัน")]],
@@ -3461,6 +3462,21 @@ function fleetHTML(){
    Filter chips and a search box (registration, model or airport code) make a fleet of hundreds easy to search.
    Big fleets show as compact rows; the player can switch between rows and cards. */
 let fFilt="all",fQ="",sFilt="all",sQ="";
+/* Open/close groups in the fleet and ship lists (big fleets scroll a long way). Each header (.fsec) folds everything
+   below it up to the next header; route sub-groups (.fgrp) fold their own aircraft. Remembered on this device.
+   Route sub-groups start closed once a list has many aircraft; status groups start open. */
+const FOLD=(()=>{try{return JSON.parse(localStorage.getItem("airline-fold")||"{}")}catch(e){return {}}})();
+const saveFold=()=>{try{localStorage.setItem("airline-fold",JSON.stringify(FOLD))}catch(e){}};
+function foldify(root,many){if(!root)return;const heads=[...root.querySelectorAll(".fsec,.fgrp")];
+  for(const h of heads){if(h.dataset.fdone)continue;h.dataset.fdone=1;const sub=h.classList.contains("fgrp");
+    const key=root.id+(sub?":g:"+(h.dataset.fold||""):":s:"+[...h.classList].join(".")+":"+((h.querySelector("b")||h).textContent.replace(/[\d,]+/g,"#")));
+    const body=document.createElement("div");body.className="fbody";let n=h.nextElementSibling;
+    while(n&&!n.matches(sub?".fsec,.fgrp,.fbody":".fsec,.fbody")){const nx=n.nextElementSibling;body.appendChild(n);n=nx}
+    h.after(body);const open=root.dataset.q?true:key in FOLD?FOLD[key]:(sub?!many:true);
+    h.classList.add("fhead");h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded",open);body.hidden=!open;h.dataset.fkey=key;
+    const tg=()=>{const o=body.hidden;body.hidden=!o;h.setAttribute("aria-expanded",o);FOLD[key]=o;saveFold()};
+    h.onclick=tg;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}}}}
+function foldAll(root,open){if(!root)return;root.querySelectorAll(".fhead").forEach(h=>{const b=h.nextElementSibling;if(!b||!b.classList.contains("fbody"))return;b.hidden=!open;h.setAttribute("aria-expanded",open);FOLD[h.dataset.fkey]=open});saveFold()}
 const planeState=p=>p.down>S.day?"shop":p.route&&S.routes.some(r=>r.id===p.route)?"fly":p.fer?"fer":p.reserve?"rsv":"idle";
 function rsvLbl(o,isShip){const f=o.fer,dp=depot(o.reserve);
   if(f){const left=Math.max(0,f.t1-nowT());if(f.goal==="route"||f.goal==="lane"){const r=isShip?S.lanes.find(x=>x.id===f.lid):S.routes.find(x=>x.id===f.rid);
@@ -3491,13 +3507,13 @@ function fleetListHTML(k){const big=S.ui_fview?S.ui_fview==="row":S.fleet.length
   if(shop.length)h+=_T`<div class="fsec shop"><b>🔧 อยู่ในโรงซ่อม ${shop.length} ลำ</b></div>${wrap(shop)}`;
   if(fly.length){h+=_T`<div class="fsec fly"><b>✈ ทำงานอยู่ ${fly.length} ลำ</b><span class="small muted">เรียงตามเส้นทาง</span></div>`;
     const by=new Map();for(const p of fly){const r=S.routes.find(x=>x.id===p.route);if(!by.has(r))by.set(r,[]);by.get(r).push(p)}
-    if(big)for(const [r,ps] of [...by.entries()].sort((a,b)=>(a[0].from+a[0].dest).localeCompare(b[0].from+b[0].dest)))h+=_T`<div class="fgrp small"><b>${fno(r)}</b> ${r.from} → ${r.dest} · ${ps.length} ลำ</div>${wrap(ps)}`;
+    if(by.size>1)for(const [r,ps] of [...by.entries()].sort((a,b)=>(a[0].from+a[0].dest).localeCompare(b[0].from+b[0].dest)))h+=_T`<div class="fgrp small" data-fold="r${r.id}"><b>${fno(r)}</b> ${r.from} → ${r.dest} · ${ps.length} ลำ</div>${wrap(ps)}`;
     else h+=wrap(fly)}
   return h}
 function fleetBoxHTML(k){const L=S.fleet.filter(p=>(k==="cargo")===!model(p.m).seats),n=st=>L.filter(p=>planeState(p)===st).length,low=L.filter(p=>p.cond<50).length;
   const chip=(v,t,c)=>`<button data-ff="${v}" class="${fFilt===v?"on":""}">${t} <b class="num">${c}</b></button>`,nR=L.filter(p=>p.reserve).length;
   return _T`<div class="fbar"><div class="seg fchips">${chip("all",_T("ทั้งหมด"),L.length)}${chip("idle",_T("🅿️ จอดว่าง"),n("idle"))}${chip("fly",_T("✈ ทำงาน"),n("fly"))}${chip("shop",_T("🔧 ซ่อม"),n("shop"))}${nR?chip("rsvall",_T("🛟 สำรอง"),nR):""}${chip("low",_T("⚠️ สภาพต่ำ"),low)}</div>
-    <div class="row" style="gap:6px"><input id="fq" type="search" placeholder="ค้นหา ทะเบียน รุ่น หรือรหัสสนามบิน" value="${esc(fQ)}" style="flex:1"><button class="btn sm" id="fview">${(S.ui_fview?S.ui_fview==="row":L.length>24)?_T("▦ การ์ด"):_T("☰ รายการ")}</button></div></div>
+    <div class="row" style="gap:6px"><input id="fq" type="search" placeholder="ค้นหา ทะเบียน รุ่น หรือรหัสสนามบิน" value="${esc(fQ)}" style="flex:1"><button class="btn sm" id="ffold" title="พับหรือกางทุกกลุ่ม">↕ พับ/กาง</button><button class="btn sm" id="fview">${(S.ui_fview?S.ui_fview==="row":L.length>24)?_T("▦ การ์ด"):_T("☰ รายการ")}</button></div></div>
     <div id="flist">${fleetListHTML(k)}</div>`}
 function shipListHTML(){const q=sQ.trim().toLowerCase();let L=S.ships.slice();
   if(q)L=L.filter(sh=>{const m=shipM(sh.m),l=S.lanes.find(x=>x.id===sh.lane);return (sh.reg+" "+m.name+" "+(l?l.from+" "+l.to+" "+laneNo(l):"")).toLowerCase().includes(q)});
@@ -3512,7 +3528,7 @@ function shipListHTML(){const q=sQ.trim().toLowerCase();let L=S.ships.slice();
 function shipsOwnedHTML(){
   return _T`<div class="row between"><h2>กองเรือของคุณ <span class="muted num small">${S.ships.length} ลำ</span></h2></div>
   ${S.ships.length?_T`<div class="fbar"><div class="seg fchips">${[["all",_T("ทั้งหมด"),S.ships.length],["idle",_T("🅿️ จอดว่าง"),S.ships.filter(sh=>!S.lanes.some(x=>x.id===sh.lane)).length],["work",_T("🚢 แล่นอยู่"),S.ships.filter(sh=>S.lanes.some(x=>x.id===sh.lane)).length]].map(([v,t,c])=>`<button data-sf="${v}" class="${sFilt===v?"on":""}">${t} <b class="num">${c}</b></button>`).join("")}</div>
-    <input id="sq" type="search" placeholder="ค้นหา ทะเบียน รุ่น หรือท่าเรือ" value="${esc(sQ)}"></div><div id="slist">${shipListHTML()}</div>`:_T`<div class="panel muted">ยังไม่มีเรือ · กดปุ่มซื้อด้านล่าง</div>`}
+    <input id="sq" type="search" placeholder="ค้นหา ทะเบียน รุ่น หรือท่าเรือ" value="${esc(sQ)}"><button class="btn sm" id="sfold" title="พับหรือกางทุกกลุ่ม">↕ พับ/กาง</button></div><div id="slist">${shipListHTML()}</div>`:_T`<div class="panel muted">ยังไม่มีเรือ · กดปุ่มซื้อด้านล่าง</div>`}
   <div class="shopbar"><button class="btn primary" data-shop="sea">🛒 ซื้อเรือเพิ่ม</button><button class="btn" data-pick="sea">🧭 ช่วยเลือกเรือ</button></div>`}
 function airMarketHTML(){const KC=bm()==="cargo";if(KC)mktCat="cargo";else if(mktCat==="cargo")mktCat="all";
   const list=MODELS.filter(m=>mOpen(m)&&(KC?!m.seats&&(ccls==="call"||cargoCls(m)===ccls):m.seats&&(mktCat==="all"||m.cat===mktCat))).sort((a,b)=>KC?a.price-b.price:0);
@@ -3664,8 +3680,12 @@ function bindView(rest){
   $$("[data-ff]").forEach(b=>b.onclick=()=>{fFilt=b.dataset.ff;renderView()});
   $$("[data-sf]").forEach(b=>b.onclick=()=>{sFilt=b.dataset.sf;renderView()});
   const fv=$("#fview");if(fv)fv.onclick=()=>{const big=S.ui_fview?S.ui_fview==="row":S.fleet.length>24;S.ui_fview=big?"card":"row";save();renderView()};
-  const fq=$("#fq");if(fq)fq.oninput=()=>{fQ=fq.value;const fl=$("#flist");fl.innerHTML=fleetListHTML(bm());fl.querySelectorAll("[data-plane]").forEach(b=>b.onclick=()=>tapPlane(+b.dataset.plane))};
-  const sq=$("#sq");if(sq)sq.oninput=()=>{sQ=sq.value;const sl=$("#slist");sl.innerHTML=shipListHTML();sl.querySelectorAll("[data-ship]").forEach(b=>b.onclick=()=>tapShip(+b.dataset.ship))};
+  const manyP=()=>S.fleet.length>12,manyS=()=>S.ships.length>12;
+  const fl0=$("#flist"),sl0=$("#slist");if(fl0)fl0.dataset.q=fQ.trim()?"1":"";if(sl0)sl0.dataset.q=sQ.trim()?"1":"";foldify(fl0,manyP());foldify(sl0,manyS());
+  const fq=$("#fq");if(fq)fq.oninput=()=>{fQ=fq.value;const fl=$("#flist");fl.innerHTML=fleetListHTML(bm());fl.dataset.q=fQ.trim()?"1":"";foldify(fl,manyP());fl.querySelectorAll("[data-plane]").forEach(b=>b.onclick=()=>tapPlane(+b.dataset.plane))};
+  const sq=$("#sq");if(sq)sq.oninput=()=>{sQ=sq.value;const sl=$("#slist");sl.innerHTML=shipListHTML();sl.dataset.q=sQ.trim()?"1":"";foldify(sl,manyS());sl.querySelectorAll("[data-ship]").forEach(b=>b.onclick=()=>tapShip(+b.dataset.ship))};
+  const ffold=$("#ffold");if(ffold)ffold.onclick=()=>{const fl=$("#flist");foldAll(fl,!!fl.querySelector(".fbody[hidden]"))};
+  const sfold=$("#sfold");if(sfold)sfold.onclick=()=>{const sl=$("#slist");foldAll(sl,!!sl.querySelector(".fbody[hidden]"))};
   $$("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
   $$("[data-cat]").forEach(b=>b.onclick=()=>{mktCat=b.dataset.cat;renderView()});
   $$("[data-ccls]").forEach(b=>b.onclick=()=>{ccls=b.dataset.ccls;renderView()});
