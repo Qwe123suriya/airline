@@ -539,8 +539,9 @@ const RIVALS=[_T("นภาคราม แอร์ไลน์"),_T("โกล
 /* 🧪 Test server (test.skyseatycoon.com): new versions go here first. It shows a badge and has an admin panel for
    testing (money, skip days, unlock everything). The live site never shows either. Saves are separate (other domain). */
 const IS_TEST=/^test\./.test(location.hostname)||/airline-test/.test(location.hostname)||(!/^https?:$/.test(location.protocol)||location.hostname==="localhost")&&/[?&]stage=test/.test(location.search);
-const GAME_VERSION="1.71";
+const GAME_VERSION="1.72";
 const CHANGELOG=[
+ ["1.72",_T("8 ธ.ค. 2569"),[_T("จัดหน้าใหม่ทุกแท็บให้หาง่ายขึ้น เลื่อนน้อยลง"),_T("หน้าหลัก: กล่อง ⚡ ต้องทำตอนนี้ รวมคำขอคู่ค้า ปัญหาเส้นทาง และภารกิจที่รับรางวัลได้ไว้ที่เดียว ข่าวแสดง 5 เรื่องล่าสุด กด “ดูทั้งหมด” เพื่อดูย้อนหลัง"),_T("บริษัท: แบ่งเป็นแท็บย่อย ภาพรวม · ลูกค้า · ร่วมมือ · แข่งขัน · พัฒนา มีจุดแดงเตือนเมื่อมีคำขอหรืออัปเกรดได้"),_T("เส้นทาง: ตัวกรอง ทั้งหมด · มีปัญหา · กำไรสูง · ขาดทุน เส้นทางที่มีปัญหาขึ้นก่อน ส่วน 💡 โอกาสใหม่ รวมเส้นทางน่าเปิดและคำขอของลูกค้า"),_T("สาขา: แสดงสนามบินน่าเปิด 3 อันดับแรก กดดูทั้งหมดได้ ฐานสำรองย้ายไปไว้ล่างสุด"),_T("ฝูงบิน: ปุ่มซื้อเครื่องอยู่บนสุด การตั้งค่าซ่อมอัตโนมัติย้ายไปไว้ใน ⚙️ ตั้งค่าฝูงบิน")]],
  ["1.71",_T("7 ธ.ค. 2569"),[_T("ฝูงบินและเรือ: กดหัวกลุ่มเพื่อพับหรือกางได้ (จอดว่าง · สำรอง · ซ่อม · ทำงาน) เครื่องที่ทำงานแบ่งกลุ่มตามเส้นทาง ฝูงใหญ่เริ่มแบบพับไว้ เลื่อนหาง่ายขึ้น · ปุ่ม ↕ พับ/กาง ทุกกลุ่มในครั้งเดียว · เกมจำว่าพับกลุ่มไหนไว้")]],
  ["1.70",_T("27 พ.ย. 2569"),[_T("เกมช่วงท้ายเร็วขึ้น: คำนวณแต่ละวันเร็วขึ้นราว 40–55% (200 เส้นทางเร็วขึ้นกว่าเท่าตัว) ผลการเล่นเหมือนเดิมทุกตัวเลข · หน้าหลักอัปเดตตัวเลขเร็วขึ้นมากเมื่อมีเครื่องบินเยอะ ลดอาการกระตุกตอนเร่งเวลา")]],
  ["1.69",_T("27 พ.ย. 2569"),[_T("แท็บบริษัท: กล่องเรตติ้งใหม่ (ภาพรวมทางซ้าย ดาวแต่ละด้านทางขวา) · ความคิดเห็นเป็นการ์ดเรียงเป็นตาราง แต่ละใบมีดาวของตัวเอง"),_T("ปรับความยากของคู่แข่งย้ายไปอยู่ที่ ⚙️ ตั้งค่า → การเล่น อย่างเดียว")]],
@@ -2073,7 +2074,7 @@ function adviceList(){const out=[],ok=[],K=bm(),KC=K==="cargo",R=advRoutes(K),W=
   if(S.loan===0&&S.fleet.length)ok.push(_T("ไม่มีหนี้"));
   return {out,ok}}
 /* three cards on the home screen: where people, ship containers and air cargo are overflowing (whatever mode is on) */
-function advCardsHTML(){
+function advCardsHTML(onlyBad){
   const pr=advRoutes("pax"),pov=pr.filter(r=>rLoad(r)>=.95),pbk=S.routes.filter(r=>rkind(r)==="pax").reduce((a,r)=>a+bkPax(r),0);
   const card=(e,t,body,ok,btn,act,lock)=>`<div class="advcard ${lock?"lock":ok?"ok":"bad"}"><b>${e} ${t}</b><div class="small ${lock?"muted":ok?"good":""}">${body}</div>${!lock&&!ok?`<button class="btn sm primary" data-adv="${act}">${btn}</button>`:""}</div>`;
   const c1=card("👥",_T("คนล้น"),pr.length?(pov.length?(pbk>0?_T`ล้น ${pov.length} เส้น · คนรอบิน ~${pbk.toLocaleString()} คน`:_T`ล้น ${pov.length} เส้น`):_T("✅ ที่นั่งพอทุกเส้น")):_T("ยังไม่มีเส้นทางผู้โดยสาร"),!pov.length,_T("ดูเส้นทาง"),"gom:pax");
@@ -2082,6 +2083,7 @@ function advCardsHTML(){
   else c2=card("🚢",_T("ตู้สินค้าเรือ"),_T("🔒 ยังไม่ปลดล็อก"),true,"","",true);
   if(has("cargo")){const ov=cargoOverAll(),t=Math.round(ov.reduce((a,x)=>a+x.t,0));c3=card("✈️",_T("สินค้าเครื่องบิน"),ov.length?_T`ล้น ${ov.length} สนามบิน · ค้าง ~${t.toLocaleString()} ตัน`:advRoutes("cargo").length?_T("✅ ระวางพอ"):_T("ยังไม่มีเส้นทางสินค้า"),!ov.length,_T("ดูสาขา"),"gom:air")}
   else c3=card("✈️",_T("สินค้าเครื่องบิน"),_T("🔒 ยังไม่ปลดล็อก"),true,"","",true);
+  if(onlyBad)return [c1,c2,c3].filter(c=>c.includes('class="advcard bad"')).join("");
   return c1+c2+c3}
 function adviceHTML(){const K=bm(),KC=K==="cargo";if(!S.routes.some(r=>r.planes.length&&r.last))return "";const {out,ok}=adviceList(),L=S.last||{},R=advRoutes(K);
   const ld=R.length?R.reduce((a,r)=>a+rLoad(r),0)/R.length:0;
@@ -2100,7 +2102,7 @@ function heroHTML(F){const T=S.today||blankT(),net=todayNet(T),K=bm()==="cargo",
    <div class="hv num" id="heroNet">${net>=0?"+":""}${money(net,true)}</div><div class="hnote">${_T("บาท · ก่อนหักค่าคงที่ตอนเที่ยงคืน")}${S.last&&S.day>0?_T`<br>เมื่อวานสุทธิ <b class="num">${S.last.rev-S.last.cost>=0?"+":""}${money(S.last.rev-S.last.cost,true)}</b>`:""}</div></div></div>
    <div class="hms" id="heroMs">${msLineHTML()}</div>`}
 /* partner requests waiting for an answer (always shown once partnerships are open) */
-function reqBoxHTML(){if(!has("deals"))return "";const R=pendingReqs();
+function reqBoxHTML(home){if(!has("deals"))return "";const R=pendingReqs();if(home&&!R.length)return "";
   const card=q=>{const p=partnerOf(q.p),d=DEALS[q.k],ch=dealChance(q.k,q.p,.15);
     return _T`<div class="hreqc"><div class="row" style="gap:8px;align-items:center"><span class="he">${p.e}</span><div style="min-width:0;flex:1"><b>${esc(p.n)}</b><div class="small">เสนอ <b>${d.e} ${d.n}</b></div></div></div>
      <div class="small muted">${dealFx(q.k,dealTier(q.k).pw)} · ${d.days} วัน</div>
@@ -2136,17 +2138,30 @@ const VOICES=[[_T("เครื่องดีเลย์อีกแล้ว 
  [_T("บินได้เรื่อย ๆ ไม่มีอะไรให้บ่น"),_T("ขึ้นเครื่องตรงเวลา พนักงานยิ้มแย้มดี"),_T("ราคาสมเหตุสมผล ไว้มาใช้บริการอีก")],
  [_T("ประทับใจมาก จะบอกต่อเพื่อนแน่นอน"),_T("อาหารบนเครื่องอร่อยเกินคาด!"),_T("บินกับที่นี่ทีไรสบายใจทุกที"),_T("เครื่องใหม่ สะอาด ลูกเรือดูแลดีสุด ๆ")]];
 const voiceHTML=()=>{const R=S.rating;if(!R||!S.totPax)return "";const g=VOICES[R.overall<2.6?0:R.overall<3.8?1:2];return _T`<div class="voice"><span>💬</span><span>“${g[S.day%g.length]}” <i>ผู้โดยสารวันนี้</i></span></div>`};
+/* Home (v1.72): today's numbers, then one "⚡ to do now" box with only what really needs the player (partner requests,
+   overflowing people or freight, other fixes, rewards to collect; hidden when there is nothing), then missions and news.
+   Upgrades live in Company › Development; daily auto-manage is a switch in ⚙️ Settings › Gameplay. */
+function todoHTML(){const K=bm(),parts=[],started=S.routes.some(r=>r.planes.length&&r.last);
+  const req=reqBoxHTML(true);if(req)parts.push(req);
+  if(started){const cards=advCardsHTML(true);if(cards)parts.push(`<div class="advcards">${cards}</div>`);
+    const rows=adviceList().out.filter(x=>!x.tag).slice(0,4);
+    if(rows.length)parts.push(rows.map(x=>`<div class="advrow"><span class="adve">${x.e}</span><div style="min-width:0"><b class="small">${x.t}</b><div class="small muted">${x.d}</div></div><button class="btn sm primary" data-adv="${x.a}">${x.btn}</button></div>`).join(""))}
+  const ready=(S.missions&&has("missions")?S.missions:[]).filter(m=>m.done);
+  if(ready.length)parts.push(ready.map(m=>_T`<div class="advrow"><span class="adve">🎁</span><div style="min-width:0"><b class="small">ภารกิจสำเร็จ: ${mTitle(m)}</b></div><button class="btn sm primary glow" data-claim="${m.id}">รับ ${money(m.reward,true)}</button></div>`).join(""));
+  if(!parts.length)return "";
+  const n=pendingReqs().length*(has("deals")?1:0)+(started?(advCardsHTML(true).match(/advcard bad/g)||[]).length+adviceList().out.filter(x=>!x.tag).slice(0,4).length:0)+ready.length;
+  return `<div class="todo stack">${secHead("⚡",_T("ต้องทำตอนนี้")+` <span class="chip">${n}</span>`)}${parts.join("")}</div>`}
+function newsSheet(){const fn=()=>head(_T("📰 ข่าวสารทั้งหมด"),_T("เรื่องที่เกิดขึ้นกับสายการบินและคู่แข่ง ล่าสุดอยู่บน"))+
+  `<div class="panel"><ul class="news">${S.news.filter(newsShown).slice(0,80).map(n=>`<li><span class="when">${dateOf(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")||_T('<li class="muted">ยังไม่มีข่าว</li>')}</ul></div>`;return fn}
 function homeRestHTML(){
   const fresh=S.news.length?S.news[0].id:0;const isFresh=n=>n.id>seenNews;
-  const F=liveFlights(),mis=missionsHTML();
-  const news=_T`<div class="stack" style="gap:8px">${secHead("📰",_T("ข่าวสาร"))}<div class="panel"><ul class="news">${S.news.filter(newsShown).slice(0,6).map(n=>`<li class="${isFresh(n)?"fresh":""}"><span class="when">${dateOf(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")}</ul></div></div>`;
+  const F=liveFlights(),mis=missionsHTML(),NL=S.news.filter(newsShown);
+  const news=_T`<div class="stack" style="gap:8px"><div class="row between">${secHead("📰",_T("ข่าวสาร"))}${NL.length>5?_T`<button class="btn sm" id="allnews">ดูทั้งหมด ›</button>`:""}</div><div class="panel"><ul class="news">${NL.slice(0,5).map(n=>`<li class="${isFresh(n)?"fresh":""}"><span class="when">${dateOf(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")}</ul></div></div>`;
   const out=_T`${heroHTML(F)}
   ${S.fleet.length===0?_T`<div class="panel row between"><span>ยังไม่มีเครื่องบินเลย เริ่มจากซื้อลำแรก</span><button class="btn primary sm" data-go="fleet">ไปซื้อ</button></div>`:
     !S.routes.some(r=>r.planes.length)?_T`<div class="panel row between"><span>มีเครื่องแล้ว ต่อไปเปิดเส้นทางแล้วใส่เครื่องบิน</span><button class="btn primary sm" data-go="routes">ไปเส้นทาง</button></div>`:""}
-  ${reqBoxHTML()}
-  ${perksHTML()}
-  ${mis?`<div class="homeduo"><div>${mis}</div>${news}</div>`:news}
-  ${adviceHTML()}`;
+  ${todoHTML()}
+  ${mis?`<div class="homeduo"><div>${mis}</div>${news}</div>`:news}`;
   seenNews=fresh;return out;
 }
 const secHead=(e,t,sub)=>`<div class="sec"><span class="sec-e">${e}</span><h3>${t}</h3>${sub?`<span class="muted small">${sub}</span>`:""}</div>`;
@@ -2185,15 +2200,23 @@ function suggestList(){const out=[],served=new Set([...S.bases,...S.routes.map(r
   const worn=S.fleet.filter(p=>p.cond<45&&p.down<=S.day);if(worn.length)out.push({av:"🔧",who:_T("ช่างซ่อมบำรุง"),t:_T`เครื่อง ${worn.slice(0,3).map(p=>p.reg).join(", ")} สภาพต่ำกว่า 45% ควรส่งซ่อมก่อนเสียกลางทาง`,btn:_T("ไปฝูงบิน"),attr:`data-go="fleet"`});
   return out.slice(0,6)}
 function suggestHTML(){const L=suggestList();if(!L.length)return "";
-  return secHead("💡",_T("ลูกค้าอยากให้ทำอะไร"),_T("กดปุ่มเพื่อทำตามคำขอได้เลย"))+`<div class="cmts">${L.map(x=>`<div class="cmt sug"><span class="cav">${x.av}</span><div style="min-width:0"><b class="small">${x.who}</b><div class="small">“${esc(x.t)}”</div></div><button class="btn sm primary" ${x.attr} ${x.dis?"disabled":""}>${x.btn}</button></div>`).join("")}</div>`}
+  return _T`<div class="eyebrow" style="margin-top:6px">🙋 ลูกค้าขอ · กดปุ่มเพื่อทำตามได้เลย</div>`+`<div class="cmts">${L.map(x=>`<div class="cmt sug"><span class="cav">${x.av}</span><div style="min-width:0"><b class="small">${x.who}</b><div class="small">“${esc(x.t)}”</div></div><button class="btn sm primary" ${x.attr} ${x.dis?"disabled":""}>${x.btn}</button></div>`).join("")}</div>`}
 function commentsHTML(){const C=commentsList();if(!C.length)return _T`<div class="panel muted small">ยังไม่มีความคิดเห็น เริ่มบินหรือเดินเรือแล้วลูกค้าจะเริ่มพูดถึงบริษัท</div>`;
   return `<div class="cgrid">${C.map(c=>`<div class="cgc"><div class="cgh"><span class="cav">${c.av}</span><b class="small">${c.who}</b></div><div class="small cgt">“${esc(c.t)}”</div>${starsHTML(c.st,14)}</div>`).join("")}</div>`}
 /* Company tab: the airline itself — who you are, how people rate you, how you stand, where you are going */
+let coSeg="over";
 function companyHTML(){
   const v=valuation(),l=Math.max(S.lvl||1,lvlOf(xpScore())),xa=lvlXP(l),xb=lvlXP(l+1),xp=xpScore(),pc=clamp((xp-xa)/(xb-xa),0,1)*100;
   const g=GOALS[Math.min(S.goal,GOALS.length-1)],prev=S.goal?GOALS[S.goal-1][0]:0,gp=S.goal>=GOALS.length?100:clamp((v-prev)/(g[0]-prev)*100,0,100);
   const board=standings();
-  return _T`<div class="cohead panel"><span class="cobadge" style="background:${S.livery.tail}">${logoSVG(S.livery,30,onCol(S.livery.tail))}</span>
+  /* Company (v1.72) in five sub-tabs so nothing is buried: Overview · Customers · Partners · Competition · Development.
+   A red dot shows on Partners when someone is waiting for an answer and on Development when an upgrade is affordable. */
+  const segs=[["over",_T("ภาพรวม")],["cust",_T("ลูกค้า")],has("deals")?["deal",_T("ร่วมมือ")]:null,has("rank")?["race",_T("แข่งขัน")]:null,has("perks")?["dev",_T("พัฒนา")]:null].filter(Boolean);
+  if(!segs.some(x=>x[0]===coSeg))coSeg="over";
+  const dot=k=>(k==="deal"&&pendingReqs().length)||(k==="dev"&&perkReady())?'<span class="dot"></span>':"";
+  const bar=`<div class="cosegs" role="tablist">${segs.map(([k,n])=>`<button role="tab" data-coseg="${k}" class="${coSeg===k?"on":""}" aria-selected="${coSeg===k}">${n}${dot(k)}</button>`).join("")}</div>`;
+  let body="";
+  if(coSeg==="over")body=_T`<div class="cohead panel"><span class="cobadge" style="background:${S.livery.tail}">${logoSVG(S.livery,30,onCol(S.livery.tail))}</span>
      <div style="min-width:0;flex:1"><h2>${esc(S.name)}</h2><div class="small muted">ก่อตั้งที่ ${city(S.hub).n} · วันที่ ${S.day+1} · Lv ${l}</div><div class="bar" style="margin-top:6px"><i style="width:${pc}%"></i></div><div class="small muted">อีก ${Math.max(0,xb-xp).toLocaleString()} คะแนนถึง Lv ${l+1}</div></div>
      <button class="btn sm" id="livery"><span class="dotlv" style="background:${S.livery.tail}"></span>ลายและโลโก้</button></div>
    <div class="stats">
@@ -2201,19 +2224,20 @@ function companyHTML(){
      <div><div class="k">เครื่องบิน / เรือ</div><div class="v num">${S.fleet.length} / ${(S.ships||[]).length}</div></div>
      <div><div class="k">เส้นทาง</div><div class="v num">${S.routes.length+(S.lanes||[]).length}</div></div>
      <div><div class="k">สาขา</div><div class="v num">${S.bases.length+pbList().length}</div></div></div>
-   ${has("rank")?secHead("⭐",_T("เรตติ้งและความคิดเห็น"),_T("ลูกค้า ลูกเรือ และสื่อพูดถึงเรา"))+ratingHTML()+commentsHTML():secHead("💬",_T("ความคิดเห็น"))+commentsHTML()}
-   ${suggestHTML()}
-   ${dealsHTML()}
-   ${has("rank")?secHead("🏆",_T("การแข่งขัน"))+competeHTML()+catHTML(board):""}
    ${secHead("🎯",_T("เป้าหมายบริษัท"))}<div class="panel stack" style="gap:8px"><div class="row between"><div><div class="eyebrow">เป้าหมายถัดไป</div><b>${S.goal>=GOALS.length?_T("พิชิตครบทุกระดับแล้ว"):g[1]}</b></div><span class="num muted small">${money(v,true)} / ${money(g[0],true)}</span></div><div class="bar"><i style="width:${gp}%"></i></div>
      <div class="goals">${GOALS.map((x,i)=>`<span class="${i<S.goal?"done":i===S.goal?"now":""}">${i<S.goal?"✓":i+1} ${x[1]}</span>`).join("")}</div></div>
-   ${has("perks")?secHead("🔬",_T("ศูนย์พัฒนา"),_T("อัปเกรดถาวร"))+perksHTML():""}
    ${secHead("📊",_T("สถิติสะสม"))}<div class="stats">
      <div><div class="k">ผู้โดยสารสะสม</div><div class="v num">${(S.totPax||0).toLocaleString()}</div></div>
      <div><div class="k">สินค้าทางอากาศ</div><div class="v num">${Math.round(S.totCargo||0).toLocaleString()} ตัน</div></div>
      <div><div class="k">ตู้ทางเรือ</div><div class="v num">${Math.round(S.totTeu||0).toLocaleString()}</div></div>
      <div><div class="k">ภารกิจสำเร็จ</div><div class="v num">${S.mdone||0}</div></div></div>
-   ${secHead("🎖️",_T("ความสำเร็จ"),`${S.ach.length}/${ACH.length}`)}<div class="panel"><div class="badges">${ACH.map(([id,n])=>{const gt=S.ach.includes(id);return `<div class="bdg ${gt?"got":""}"><b>${gt?(ACHI[id]||"🎖️"):"🔒"}</b><span>${n}</span></div>`}).join("")}</div></div>`}
+   ${secHead("🎖️",_T("ความสำเร็จ"),`${S.ach.length}/${ACH.length}`)}<div class="panel"><div class="badges">${ACH.map(([id,n])=>{const gt=S.ach.includes(id);return `<div class="bdg ${gt?"got":""}"><b>${gt?(ACHI[id]||"🎖️"):"🔒"}</b><span>${n}</span></div>`}).join("")}</div></div>`;
+  else if(coSeg==="cust")body=has("rank")?secHead("⭐",_T("เรตติ้งและความคิดเห็น"),_T("ลูกค้า ลูกเรือ และสื่อพูดถึงเรา"))+ratingHTML()+commentsHTML():secHead("💬",_T("ความคิดเห็น"))+commentsHTML();
+  else if(coSeg==="deal")body=dealsHTML();
+  else if(coSeg==="race")body=secHead("🏆",_T("การแข่งขัน"))+competeHTML()+catHTML(board);
+  else if(coSeg==="dev")body=secHead("🔬",_T("ศูนย์พัฒนา"),_T("อัปเกรดถาวร"))+perksHTML();
+  return bar+body;
+}
 function apInfoHTML(){const hub=city(S.hub);
   let info="";
   if(selCity&&!isOpen(selCity)){const c=city(selCity),R=regionOf(selCity);
@@ -3057,12 +3081,12 @@ function ratingHTML(){const R=S.rating;if(!R||!has("rank"))return "";const cats=
   return _T`<div class="panel stack"><div class="row between"><span class="eyebrow">⭐ เรตติ้งสายการบิน</span><span class="muted small">ผู้โดยสาร ${R.overall>=2.5?"+":""}${Math.round((starMult()-1)*100)}% จากเรตติ้ง</span></div>
    <div class="rating"><div class="rbig"><div class="muted small">ภาพรวม</div><div class="n">${R.overall.toFixed(1)}</div>${starsHTML(R.overall,17)}</div><div class="rsub">${cats}</div></div>
    ${weakest?_T`<div class="rtip">💡 ด้านที่ควรพัฒนา: <b>${RCATS.find(x=>x[0]===weakest[0])[1]}</b> · ${weakest[1].tip}</div>`:_T`<div class="rtip">เริ่มบินหรือเดินเรือเพื่อรับเรตติ้งแรก</div>`}</div>`}
-let brReg=null,brSeg="air";
+let brReg=null,brSeg="air",brAll=false;
 function branchHTML(){if(bm()!=="cargo"||!has("sea"))brSeg="air";const seg=bm()!=="cargo"||!has("sea")?"":_T`<div class="seg"><button data-brseg="air" class="${brSeg==="air"?"on":""}">✈ สาขาสนามบิน <span class="num muted small">${S.bases.length}</span></button><button data-brseg="sea" class="${brSeg==="sea"?"on":""}">⚓ สาขาท่าเรือ <span class="num muted small">${pbList().length}</span></button></div>`;
-  return seg+depotPanelHTML(brSeg==="sea"?"sea":"air")+(brSeg==="sea"?portBranchHTML():airBranchHTML())}
+  return seg+(brSeg==="sea"?portBranchHTML():airBranchHTML())+depotPanelHTML(brSeg==="sea"?"sea":"air")}
 function depotPanelHTML(k){if(k==="air"?!has("branch"):!has("sea"))return "";const ds=depotsOpen(k);if(!ds.length)return "";
   const all=k==="air"?S.fleet:S.ships,on=o=>k==="air"?o.route:o.lane,n=all.filter(o=>o.reserve).length;
-  return _T`<details class="more panel depots" ${n?"open":""}><summary>🛟 ${k==="air"?_T("ฐานเครื่องบินสำรอง"):_T("อู่เรือสำรอง")} ${ds.length} แห่ง · ตัวสำรอง ${n} ลำ</summary>
+  return _T`<details class="more panel depots"><summary>🛟 ${k==="air"?_T("ฐานเครื่องบินสำรอง"):_T("อู่เรือสำรอง")} ${ds.length} แห่ง · ตัวสำรอง ${n} ลำ</summary>
    <div class="small muted">ที่จอด${k==="air"?_T("เครื่องบิน"):_T("เรือ")}สำรองอย่างเดียว ไม่มีเส้นทางของตัวเอง เมื่อเส้นไหน${k==="air"?_T("คนหรือสินค้า"):_T("ตู้")}ล้น ระบบส่งตัวสำรองจากที่ใกล้ที่สุดไปช่วย ไปได้ทุกที่ในโลก แต่เส้นที่ช่วยต้องอยู่ในพิสัย · ตั้งตัวสำรองได้จากหน้า${k==="air"?_T("เครื่องบิน"):_T("เรือ")}ในแท็บฝูงบิน</div>
    <div class="prows">${ds.map(d=>{const L=all.filter(o=>o.reserve===d.id),wait=L.filter(o=>!on(o)&&!o.fer).length,out=L.filter(o=>on(o)).length,go=L.filter(o=>o.fer).length;
      return `<button class="prow" data-depot="${d.id}"><span class="pst">🛟</span><b>${d.n}</b><span class="small pm">${regName(d.reg)}</span><span class="small">${L.length?_T`จอดรอ ${wait} · ช่วยงาน ${out}${go?_T` · เดินทาง ${go}`:""}`:_T('<span class="muted">ว่าง</span>')}</span></button>`}).join("")}</div></details>`}
@@ -3143,7 +3167,8 @@ function oppsList(){const seen=new Set(),out=[];
         const k=[code,w.c.c].sort().join("-");if(seen.has(k)||S.routes.some(x=>rkind(x)==="pax"&&((x.from===code&&x.dest===w.c.c)||(x.dest===code&&x.from===w.c.c))))continue;
         seen.add(k);tried++;const fc=routeForecast(code,w.c.c,"pax");if(fc.best&&fc.best.profit>0)out.push({from:code,w:{...w,st:"want",alt:1},fc,profit:fc.best.profit})}}}
   return out.sort((a,b)=>b.profit-a.profit)}
-function oppsHTML(){if(rseg!=="pax")return "";const L=oppsList().slice(0,5);if(!L.length)return "";
+let oppsMore=false;
+function oppsHTML(){if(rseg!=="pax")return "";const ALL=oppsList().slice(0,8),L=oppsMore?ALL:ALL.slice(0,3);if(!L.length)return "";
   return _T`<div class="opps"><div class="row between"><b>💡 ผู้โดยสารเรียกร้องเส้นทางใหม่</b><span class="muted small">${L.length} เส้นทาง · จากทุกสาขา</span></div>
     ${L.map(({from,w,fc})=>{const b=fc.best;return _T`<div class="opp"><span class="opp-rt"><b class="num">${from} → ${w.c.c}</b><small>${city(from).n} → ${w.c.n} · ${w.d.toLocaleString()} กม.${w.alt?_T(" · ✈ บินได้ด้วยทุนตอนนี้"):""}</small></span>
       <span class="opp-dem"><b class="num">${Math.round(w.dem).toLocaleString()}</b><small>คน/วัน</small></span>
@@ -3191,7 +3216,7 @@ function airBranchHTML(){const KC=bm()==="cargo";
       <div class="row">${lv<BR_MAX?_T`<button class="btn sm ${S.cash>=branchUpCost(code)?"primary":""}" style="flex:1" data-brup="${code}" ${S.cash>=branchUpCost(code)?"":"disabled"}>อัปเกรดเป็นระดับ ${lv+1} · ${money(branchUpCost(code),true)}</button>`:_T`<span class="small good" style="flex:1">ระดับสูงสุดแล้ว</span>`}
       ${code!==S.hub?_T`<button class="btn sm danger" data-brclose="${code}" ${rs.length?"disabled":""} title="${rs.length?_T("ปิดเส้นทางจากสาขานี้ก่อน"):""}">ปิดสาขา</button>`:""}</div></div>`}).join("");
   const reg=brReg&&REGIONS.find(R=>R.id===brReg)||REGIONS.find(R=>R.id===regionOf(S.hub).id);
-  const cand=reg.c.map(city).filter(c=>!S.bases.includes(c.c)).sort((a,b)=>b.w-a.w);
+  const candAll=reg.c.map(city).filter(c=>!S.bases.includes(c.c)).sort((a,b)=>b.w-a.w),cand=brAll?candAll:candAll.slice(0,3);
   const open=S.unlocked.includes(reg.id);
   const ov=KC?cargoOverAll():[];
   return _T`<div class="row between"><h2>สาขาของคุณ <span class="muted num small">${S.bases.length} แห่ง</span></h2><span class="muted small num">ค่าดูแลรวม ${money(totalUpkeep(),true)}/วัน</span></div>
@@ -3202,9 +3227,11 @@ function airBranchHTML(){const KC=bm()==="cargo";
   <div class="seg scrollx">${REGIONS.map(R=>`<button data-brreg="${R.id}" class="${R===reg?"on":""}">${S.unlocked.includes(R.id)?"":"🔒 "}${R.n} <span class="num muted" style="font-size:11px">${R.c.length}</span></button>`).join("")}</div>
   ${open?"":_T`<div class="panel row between"><span class="small">ภูมิภาค${reg.n}ยังล็อกอยู่ ต้องปลดล็อกแผนที่ก่อนจึงเปิดสาขาและบินไปที่นี่ได้</span><button class="btn sm primary" data-brunlock="${reg.id}">ปลดล็อก ${money(regionCost(reg),true)}</button></div>`}
   <div class="pick">${cand.map(c=>{const cost=branchCost(c);return _T`<button data-bropen="${c.c}" ${!open||S.cash<cost?"disabled":""}><span class="iata">${c.c}</span><span>${c.n}<br><span class="muted" style="font-size:12.5px">ความต้องการ ${"●".repeat(Math.max(1,Math.round(c.w/4)))} · ${dist(city(S.hub),c).toLocaleString()} กม. จาก ${S.hub} · ค่าดูแล ${money(100e3+c.w*15e3,true)}/วัน</span></span><span class="num small" style="font-weight:600;color:${open&&S.cash>=cost?"var(--accent)":"var(--muted)"}">${open?money(cost,true):"🔒"}</span></button>`}).join("")||_T('<div class="muted small">เปิดสาขาครบทุกสนามบินในภูมิภาคนี้แล้ว</div>')}</div>
+  ${candAll.length>3?`<button class="btn sm" id="brall">${brAll?_T("แสดงแค่ 3 อันดับ"):_T`ดูทั้งหมด ${candAll.length} แห่ง ›`}</button>`:""}
   <div class="muted small">สาขาใหม่แพงขึ้นทีละ 30% ต่อสาขาที่มีอยู่ · อัปเกรดสาขาเพิ่มผู้โดยสาร 8% และลดค่าสนามบิน 15% ต่อระดับ ทุกเส้นทางที่บินเข้าหรือออกสนามบินนั้น</div>`}
 function bindBranch(){$$("[data-depot]").forEach(b=>b.onclick=()=>openSheet(depotSheet(b.dataset.depot)));bindWishes();
-  $$("[data-brreg]").forEach(b=>b.onclick=()=>{brReg=b.dataset.brreg;renderView()});
+  $$("[data-brreg]").forEach(b=>b.onclick=()=>{brReg=b.dataset.brreg;brAll=false;renderView()});
+  const ba=$("#brall");if(ba)ba.onclick=()=>{brAll=!brAll;renderView()};
   $$("[data-brseg]").forEach(b=>b.onclick=()=>{brSeg=b.dataset.brseg;renderView()});
   // the routes tab's passenger / cargo switch is the same thing as the mode switch at the top
   $$("[data-rseg]").forEach(b=>b.onclick=()=>{const k=b.dataset.rseg;if(k==="cargo"&&!has("cargo"))return toast(_T("ยังไม่ปลดล็อกการขนสินค้า"));setBM(k)});
@@ -3253,9 +3280,18 @@ function multiSheet(st){const fn=()=>{const L=S.routes.filter(r=>rSel.has(r.id))
   const mb=$("#mbuy");if(mb)mb.onclick=()=>{let n=0;for(const r of S.routes.filter(r=>rSel.has(r.id))){const P=fleetPlan(r);if(P&&S.cash>=P.cost){buyPlanPlanes(r,P.groups.map(g=>`${g.o.m.id}:${g.o.ck||""}:${g.n}`).join("|"));n+=P.n}}toast(_T`ซื้อเครื่อง ${n} ลำแล้ว`);drawSheet()};
   const mc=$("#mclose");if(mc)mc.onclick=()=>{const gone=S.routes.filter(r=>rSel.has(r.id)&&!r.planes.length);S.routes=S.routes.filter(r=>!gone.includes(r));for(const r of gone)rSel.delete(r.id);save();toast(_T`ปิด ${gone.length} เส้นทางแล้ว`);drawSheet()}};
  return fn}
-function routesHTML(){rseg=bm();const RL=S.routes.filter(r=>rkind(r)===rseg),np=S.routes.filter(r=>rkind(r)==="pax").length,nc=S.routes.length-np;
-  return _T`${firstStepsHTML()}${oppsHTML()}${xferHTML()}<div class="row between"><h2>เส้นทางบิน</h2><div class="row" style="gap:6px">${rseg==="pax"&&np>1?_T`<button class="btn sm" id="bulkp">🏷️ ปรับราคาทุกเส้น</button>`:""}<button class="btn primary sm" id="newr">+ เปิดเส้นทาง${rseg==="cargo"?_T("สินค้า"):""}</button></div></div>
+/* Routes (v1.72): our routes first, the ones with a problem on top (no aircraft, losing money, overflowing), with filter
+   chips; then new opportunities (what passengers and customers ask for); then reference (connections, branches). */
+let rFilt="all";
+const rProblem=r=>{const c=r.last;return !r.planes.length||(c&&c.profit<0)||rLoad(r)>=.95||(rkind(r)==="cargo"?bkCargo(r):bkPax(r))>=1};
+function routesHTML(){rseg=bm();const ALL=S.routes.filter(r=>rkind(r)===rseg),np=S.routes.filter(r=>rkind(r)==="pax").length,nc=S.routes.length-np;
+  const pc=r=>(r.last||{profit:0}).profit,nProb=ALL.filter(rProblem).length;
+  const RL=(rFilt==="prob"?ALL.filter(rProblem):rFilt==="gain"?ALL.filter(r=>pc(r)>0).sort((a,b)=>pc(b)-pc(a)):rFilt==="loss"?ALL.filter(r=>pc(r)<0):ALL.filter(rProblem).concat(ALL.filter(r=>!rProblem(r))));
+  const chip=(k,t,n)=>`<button data-rfilt="${k}" class="${rFilt===k?"on":""}">${t}${n!=null?` <b class="num">${n}</b>`:""}</button>`;
+  const opp=oppsHTML()+suggestHTML();
+  return _T`${firstStepsHTML()}<div class="row between"><h2>เส้นทางบิน</h2><div class="row" style="gap:6px">${rseg==="pax"&&np>1?_T`<button class="btn sm" id="bulkp">🏷️ ปรับราคาทุกเส้น</button>`:""}<button class="btn primary sm" id="newr">+ เปิดเส้นทาง${rseg==="cargo"?_T("สินค้า"):""}</button></div></div>
   <div class="seg"><button data-rseg="pax" class="${rseg==="pax"?"on":""}">✈ ผู้โดยสาร <span class="num muted small">${np}</span></button><button data-rseg="cargo" class="${rseg==="cargo"?"on":""}">📦 ขนสินค้า <span class="num muted small">${nc}</span></button></div>
+  ${ALL.length>1?`<div class="seg rfilt">${chip("all",_T("ทั้งหมด"),ALL.length)}${chip("prob",_T("⚠️ มีปัญหา"),nProb)}${chip("gain",_T("💰 กำไรสูง"))}${chip("loss",_T("📉 ขาดทุน"),ALL.filter(r=>pc(r)<0).length)}</div>`:""}
   ${toolsBarHTML(RL)}
   ${RL.length?`<div class="strips">${RL.map(r=>{const c=r.last||calc(r),dc=city(r.dest);
     const cls=(!r.planes.length?"idle":c.profit<0?"loss":"")+(rSelMode?(rSel.has(r.id)?" picked":" pickable"):"");
@@ -3264,6 +3300,8 @@ function routesHTML(){rseg=bm();const RL=S.routes.filter(r=>rkind(r)===rseg),np=
       <div style="min-width:0"><div class="iata">${r.from} → ${r.dest}</div>${r.cmp?_T`<div class="cmpchip cmpline">⚔️ ${esc(r.cmp.rv)} · คุณได้ ${Math.round((r.cmp.share??compShare(r,priceOf(r)))*100)}%</div>`:""}<div class="sub">${dc.n} · ${c.d.toLocaleString()} กม. · ${rkind(r)==="cargo"?(c.crate?crateText(c):""):money(c.price??r.price,true)}${r.pmode==="auto"&&rkind(r)!=="cargo"?_T(' <span class="tagauto">อัตโนมัติ</span>'):""}${c.ground?_T(' · <span class="bad">งดบินพายุ</span>'):""}${evMult(r.dest)>1?_T(' · <span class="warn">เทศกาล</span>'):""}</div><div class="sub">${rkind(r)==="cargo"?lfTag(c.ccap?(c.cargo||0)/c.ccap:0,_T("ระวางเต็ม")):lfTag(c.lf)}</div></div>
       <div class="right"><div class="num ${c.profit<0?"bad":"good"}">${c.profit>=0?"+":""}${money(c.profit,true)}</div><div class="sub">${rkind(r)==="cargo"?_T`${Math.round(c.cargo||0).toLocaleString()} ตัน`:_T`${(c.pax||0).toLocaleString()} คน ${trend(r)}`}</div></div>
     </button>`}).join("")}</div>`:`<div class="panel muted">${rseg==="cargo"?_T("ยังไม่มีเส้นทางขนสินค้า เปิดเส้นทางสินค้าจากสาขาไหนก็ได้ แล้วใส่เครื่องบินขนสินค้า"):_T`ยังไม่มีเส้นทางผู้โดยสาร เส้นทางทุกเส้นออกจากสาขา เช่น ${city(S.hub).n} (${S.hub})`}</div>`}
+  ${opp?`${secHead("💡",_T("โอกาสใหม่"),_T("คนอยากให้เปิด"))}${opp}${oppsList().length>3&&rseg==="pax"?`<button class="btn sm" id="oppsmore">${oppsMore?_T("แสดงน้อยลง"):_T("ดูเพิ่ม ›")}</button>`:""}`:""}
+  ${xferHTML()}
   <div class="panel row between"><div><div class="eyebrow">สาขา</div><div class="small muted">${S.bases.join(" · ")}</div></div><button class="btn sm" id="gobranch">จัดการสาขา</button></div>${rseg==="cargo"&&has("sea")?_T`<div class="modesec"></div>${seaPart("lanes")}<div class="modesec"><span>🗓️ ฤดูสินค้าและสถิติ</span></div>${cargoCalHTML()}`:""}`;
 }
 let artSeq=0;
@@ -3450,12 +3488,12 @@ function fleetHTML(){
   const FK=bm(),KC=FK==="cargo";
   const nP=S.fleet.filter(p=>model(p.m).seats).length,nC=S.fleet.length-nP,mine=KC?nC:nP;
   return _T`${firstStepsHTML()}<div class="row between"><h2>${KC?_T("ฝูงบินขนสินค้า"):_T("ฝูงบินโดยสาร")} <span class="muted num small">${mine} ลำ</span></h2><div class="row" style="gap:6px">${(S.fleet.length||S.ships.length)?`<button class="btn sm ${fSelMode?"on":""}" id="${fSelMode?"fseloff2":"fselon"}">${fSelMode?_T("✕ เลิกเลือก"):_T("☑ เลือกเพื่อขาย")}</button>`:""}<button class="btn sm" id="livery"><span class="dotlv" style="background:${S.livery.tail}"></span>ลายและโลโก้</button></div></div>
+  <div class="shopbar"><button class="btn primary" data-shop="air">🛒 ซื้อเครื่องบิน${KC?_T("ขนสินค้า"):""}เพิ่ม</button><button class="btn" data-pick="air">🧭 ช่วยเลือกรุ่น</button></div>
   ${(S.fleet.length||S.ships.length)?sellBarHTML():""}
   ${mine?fleetBoxHTML(FK):_T`<div class="panel muted">${KC?_T`ยังไม่มีเครื่องบินขนสินค้า ลำที่ถูกที่สุดคือ ${(()=>{const m=MODELS.filter(x=>!x.seats&&mOpen(x)).sort((a,b)=>a.price-b.price)[0];return m?_T`${m.name} ราคา ${money(m.price)}`:"—"})()}`:_T("ยังไม่มีเครื่องบินโดยสาร")} · กดปุ่มซื้อด้านล่าง</div>`}
-  ${S.fleet.length?_T`<label class="tg panel"><input type="checkbox" id="amx" ${S.autoMx?"checked":""}> ส่งซ่อมบำรุงอัตโนมัติเมื่อสภาพต่ำกว่า 50%</label>`:""}
+  ${S.fleet.length?_T`<details class="more panel fset"><summary>⚙️ ตั้งค่าฝูงบิน</summary><label class="tg"><input type="checkbox" id="amx" ${S.autoMx?"checked":""}> ส่งซ่อมบำรุงอัตโนมัติเมื่อสภาพต่ำกว่า 50%</label></details>`:""}
   ${has("tools")&&S.fleet.length?(()=>{const worn=S.fleet.filter(p=>p.cond<60&&p.down<=S.day),wc=worn.reduce((a,p)=>a+mxCost(p),0),idle=S.fleet.filter(p=>!p.route&&!p.reserve&&p.down<=S.day).length;
     return _T`<div class="toolbar"><span class="muted small">🧰 ตัวช่วยพิเศษ</span><button class="btn sm" id="mxall" ${worn.length&&S.cash>=wc?"":"disabled"}>🔧 ซ่อมทุกลำที่สภาพต่ำกว่า 60% (${worn.length} ลำ · ${money(wc,true)})</button><button class="btn sm" id="idleall" ${idle?"":"disabled"}>🅿️ ใส่เครื่องจอดว่างทั้งหมดเข้าเส้นที่ล้น (${idle} ลำ)</button></div>`})():""}
-  <div class="shopbar"><button class="btn primary" data-shop="air">🛒 ซื้อเครื่องบิน${KC?_T("ขนสินค้า"):""}เพิ่ม</button><button class="btn" data-pick="air">🧭 ช่วยเลือกรุ่น</button></div>
   ${KC&&has("sea")?_T`<div class="modesec"><span>🚢 เรือ</span></div>${shipsOwnedHTML()}`:""}`;
 }
 /* Fleet lists split by what each aircraft is doing: parked (needs a job), in the workshop, flying (grouped by route).
@@ -3660,6 +3698,10 @@ function bindView(rest){
     else if(k==="port"){tab="branch";brSeg="sea";renderView(true);window.scrollTo(0,0)}
     else if(k==="gom"){S.bmode=v==="pax"?"pax":"cargo";save();if(v==="pax")tab="routes";else{tab="branch";brSeg=v}renderApp();window.scrollTo(0,0)}
     else if(k==="amx"){S.autoMx=true;save();toast(_T("เปิดส่งซ่อมอัตโนมัติแล้ว"));renderView()}});
+  $$("[data-rfilt]").forEach(b=>b.onclick=()=>{rFilt=b.dataset.rfilt;renderView()});
+  const om=$("#oppsmore");if(om)om.onclick=()=>{oppsMore=!oppsMore;renderView()};
+  $$("[data-coseg]").forEach(b=>b.onclick=()=>{coSeg=b.dataset.coseg;renderView();window.scrollTo(0,0)});
+  const an=$("#allnews");if(an)an.onclick=()=>openSheet(newsSheet());
   const aa=$("#autoadv");if(aa)aa.onchange=()=>{S.autoAdv=aa.checked;if(S.autoAdv){S.autoMx=true;autoAdvTick()}save();toast(S.autoAdv?_T("🤖 เปิดจัดการอัตโนมัติแล้ว ดูสิ่งที่ระบบทำได้ในข่าว"):_T("ปิดจัดการอัตโนมัติแล้ว"));renderView()};
   bindWishes();const nr=$("#newr");if(nr)nr.onclick=()=>openSheet(newRouteSheet({from:S.hub,kind:rseg}));const bp=$("#bulkp");if(bp)bp.onclick=()=>openSheet(bulkPriceSheet({mode:"auto",f:1,flt:"all"}));
   $$("[data-rseg]").forEach(b=>b.onclick=()=>setBM(b.dataset.rseg));

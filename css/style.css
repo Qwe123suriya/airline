@@ -1062,3 +1062,15 @@ nav.tabs button .dot{box-shadow:0 0 0 2px var(--paper)}
 .fhead:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fgrp.fhead{display:block;margin:8px 0 4px;padding:6px 30px 6px 10px;border-radius:10px;background:color-mix(in srgb,var(--route) 7%,var(--paper));border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .fbody[hidden]{display:none}
+/* home "to do now" box (v1.72) */
+.todo{background:color-mix(in srgb,var(--bad) 5%,var(--paper));border:1px solid color-mix(in srgb,var(--bad) 22%,var(--line));border-left:4px solid var(--bad);border-radius:18px;padding:12px 14px;box-shadow:var(--glow),var(--shadow)}
+.todo>.sec{margin:0}.todo .hreq{box-shadow:none;border:0;padding:0;background:transparent}
+.todo .advrow{background:var(--paper);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:12px;padding:8px 10px}
+/* company sub-tabs (v1.72) */
+.cosegs{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}
+.cosegs::-webkit-scrollbar{display:none}
+.cosegs button{flex:1 0 auto;position:relative;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;padding:8px 10px;border-radius:10px;white-space:nowrap}
+.cosegs button.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.cosegs .dot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--paper)}
+.seg.rfilt{margin:6px 0 8px;overflow-x:auto;scrollbar-width:none}.seg.rfilt button{white-space:nowrap}
+.fset .tg{margin-top:8px}
