@@ -10,7 +10,7 @@ const isT = n => n && n.type === 'Identifier' && n.name === '_T';
 const edits = [], miss = new Map(), unwrapped = [];
 const note = (joined, line) => { for (const p of splitRuns(joined)) { if (p.t !== 'text' || !TH_RE.test(p.v)) continue; const {key} = runKey(p.v); if (en[key] == null && !miss.has(key)) miss.set(key, line) } };
 // text that stays Thai on purpose: the language picker and the Thai↔English rival-name table
-const KEEP = new Set(['🌐 ภาษา · Language', 'ไทย']), keepVar = anc => anc.some(a => a.type === 'VariableDeclarator' && a.id.name === 'RIVAL_NAMES');
+const KEEP = new Set(['ภาษา · Language', 'ไทย']), keepVar = anc => anc.some(a => a.type === 'VariableDeclarator' && a.id.name === 'RIVAL_NAMES');
 walk.fullAncestor(ast, (node, st, anc) => { const par = anc[anc.length - 2]; if (node.type === 'Literal' && (KEEP.has(node.value) || keepVar(anc))) return;
   if (node.type === 'Literal' && typeof node.value === 'string' && TH_RE.test(node.value)) {
     const wrapped = par && par.type === 'CallExpression' && isT(par.callee);

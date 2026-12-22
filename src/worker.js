@@ -32,7 +32,7 @@ async function ensure(db) {
   if (!(await db.prepare("SELECT COUNT(*) AS n FROM doclinks").first()).n)
     await db.batch(DOC_SLOTS.map(([t, n], i) => db.prepare("INSERT INTO doclinks (title,note,url,pos) VALUES (?,?,'',?)").bind(t, n, i)));
 }
-const DOC_SLOTS = [["📘 เอกสารระบบผู้เล่น", "ระบบในเกมที่ผู้เล่นเห็น"], ["🛠️ เอกสารระบบแอดมิน", "หน้าแอดมิน เซิร์ฟเวอร์ การอัปเดต"], ["🏷️ เอกสารเวอร์ชัน", "ระบบทดสอบ · ระบบจริง"]];
+const DOC_SLOTS = [["เอกสารระบบผู้เล่น", "ระบบในเกมที่ผู้เล่นเห็น"], ["เอกสารระบบแอดมิน", "หน้าแอดมิน เซิร์ฟเวอร์ การอัปเดต"], ["เอกสารเวอร์ชัน", "ระบบทดสอบ · ระบบจริง"]];
 const okUrl = u => /^https:\/\/[^\s<>"']{4,500}$/.test(u);
 // players online: one row per device (random id made by the game), updated every 90 s while the game is open and visible
 const ONLINE_MS = 7 * 60e3;
@@ -118,7 +118,7 @@ function loginPage(msg, status = 200) {
   return html(`<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>เข้าสู่ระบบแอดมิน · Sky &amp; Sea Tycoon</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0f1825;color:#e5ecf5;display:grid;place-items:center;min-height:100vh}form{background:#16233a;border:1px solid #28394f;border-radius:16px;padding:22px;width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;gap:12px}
 input{background:#0f1825;color:#e5ecf5;border:1px solid #28394f;border-radius:10px;padding:10px 12px;font-size:16px}button{background:#ee9b45;color:#1a1206;border:0;border-radius:10px;padding:10px;font-weight:700;font-size:16px}.e{color:#f27268;font-size:14px}.s{color:#8d9cb1;font-size:12px}</style></head>
-<body><form method="post" action="/admin/login"><h2 style="margin:0">🛠️ ระบบแอดมิน</h2>${msg ? `<div class="e">${esc(msg)}</div>` : ""}
+<body><form method="post" action="/admin/login"><h2 style="margin:0">ระบบแอดมิน</h2>${msg ? `<div class="e">${esc(msg)}</div>` : ""}
 <input name="who" placeholder="เลขแอดมิน (เช่น 01) หรือชื่อ · ผู้พัฒนาเว้นว่าง" autocomplete="username" maxlength="30">
 <input type="password" name="key" placeholder="รหัส" autocomplete="current-password" required autofocus><button>เข้าสู่ระบบ</button>
 <div class="s">อยู่ในระบบได้ ${SESSION_DAYS} วันในเบราว์เซอร์นี้ · ใส่ผิด ${FAIL_MAX} ครั้งจะล็อก 15 นาที</div>
@@ -158,8 +158,8 @@ function joinPage(msg, ok, status = 200) {
   return html(`<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ขอเป็นแอดมิน · Sky &amp; Sea Tycoon</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0f1825;color:#e5ecf5;display:grid;place-items:center;min-height:100vh}form,.box{background:#16233a;border:1px solid #28394f;border-radius:16px;padding:22px;width:min(360px,calc(100vw - 32px));display:flex;flex-direction:column;gap:12px}
 input{background:#0f1825;color:#e5ecf5;border:1px solid #28394f;border-radius:10px;padding:10px 12px;font-size:16px}button{background:#ee9b45;color:#1a1206;border:0;border-radius:10px;padding:10px;font-weight:700;font-size:16px}.e{color:#f27268;font-size:14px}.g{color:#4dc48a}.s{color:#8d9cb1;font-size:12px}a{color:#ee9b45}</style></head><body>
-${ok ? `<div class="box"><h2 style="margin:0">✅ ส่งคำขอแล้ว</h2><div class="g">${esc(ok)}</div><div class="s">ผู้พัฒนาจะอนุมัติแล้วบอกเลขแอดมินให้ ใช้เลขนั้นกับรหัสที่ตั้งไว้เข้าสู่ระบบ</div><a href="/admin">ไปหน้าเข้าสู่ระบบ ›</a></div>`
-: `<form method="post" action="/admin/join"><h2 style="margin:0">🙋 ขอเป็นแอดมิน</h2>${msg ? `<div class="e">${esc(msg)}</div>` : ""}
+${ok ? `<div class="box"><h2 style="margin:0">ส่งคำขอแล้ว</h2><div class="g">${esc(ok)}</div><div class="s">ผู้พัฒนาจะอนุมัติแล้วบอกเลขแอดมินให้ ใช้เลขนั้นกับรหัสที่ตั้งไว้เข้าสู่ระบบ</div><a href="/admin">ไปหน้าเข้าสู่ระบบ ›</a></div>`
+: `<form method="post" action="/admin/join"><h2 style="margin:0">ขอเป็นแอดมิน</h2>${msg ? `<div class="e">${esc(msg)}</div>` : ""}
 <input name="name" placeholder="ชื่อของคุณ" maxlength="30" required autocomplete="username">
 <input type="password" name="pw" placeholder="ตั้งรหัสเอง (อย่างน้อย 8 ตัว มีตัวอักษรพิเศษ)" minlength="8" maxlength="100" required autocomplete="new-password">
 <input type="password" name="pw2" placeholder="ใส่รหัสอีกครั้ง" minlength="8" maxlength="100" required autocomplete="new-password"><button>ส่งคำขอ</button>
@@ -220,15 +220,15 @@ async function admin(req, env, url) {
   const cat = url.searchParams.get("cat");
   const rows = (cat && CATS.includes(cat) ? await env.DB.prepare("SELECT * FROM feedback WHERE cat=? ORDER BY done, t DESC LIMIT 300").bind(cat).all() : await env.DB.prepare("SELECT * FROM feedback ORDER BY done, t DESC LIMIT 300").all()).results || [];
   const cnt = (await env.DB.prepare("SELECT cat, COUNT(*) AS n, SUM(done) AS d FROM feedback GROUP BY cat").all()).results || [];
-  const N = {bug: "🐞 บัค", idea: "💡 ไอเดีย", balance: "⚖️ ความสมดุล", other: "💬 อื่น ๆ"};
+  const N = {bug: "บัค", idea: "ไอเดีย", balance: "ความสมดุล", other: "อื่น ๆ"};
   const P = await presenceStats(env.DB);
   const L = (await env.DB.prepare("SELECT * FROM doclinks ORDER BY pos, id").all()).results || [];
   const A = me.dev ? (await env.DB.prepare("SELECT id,name,status,t,ok,last FROM admins ORDER BY status='pending' DESC, status='active' DESC, id").all()).results || [] : [];
   const when = t => t ? new Date(t).toLocaleString("th-TH", {timeZone: "Asia/Bangkok", dateStyle: "short", timeStyle: "short"}) : "–";
   const back = `/admin${cat && CATS.includes(cat) ? "?cat=" + cat : ""}`;
-  const doc = d => `<div class="dc">${d.url ? `<a class="go" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(d.title)}</b><span class="s">${esc(d.note)}</span><span class="op">เปิด ›</span></a>` : `<b>${esc(d.title)}</b><span class="s">${esc(d.note)}</span>`}
-<details${d.url ? "" : " open"}><summary class="s">${d.url ? "แก้ลิงก์" : "ยังไม่ได้ใส่ลิงก์"}</summary><form method="post" action="${back}"><input type="hidden" name="id" value="${d.id}"><input name="url" type="url" placeholder="https://…" value="${esc(d.url)}"><button name="act" value="linkset">บันทึก</button><button name="act" value="linkdel" onclick="return confirm('ลบช่องเอกสารนี้?')">🗑️</button></form></details></div>`;
-  const stat = (e, l, v, sub) => `<div class="st"><span>${e} ${l}</span><b>${v}</b><span class="s">${sub}</span></div>`;
+  const doc = d => `<div class="dc">${d.url ? `<a class="go" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(d.title.replace(/^[^\p{L}\p{N}]+/u, ""))}</b><span class="s">${esc(d.note)}</span><span class="op">เปิด ›</span></a>` : `<b>${esc(d.title.replace(/^[^\p{L}\p{N}]+/u, ""))}</b><span class="s">${esc(d.note)}</span>`}
+<details${d.url ? "" : " open"}><summary class="s">${d.url ? "แก้ลิงก์" : "ยังไม่ได้ใส่ลิงก์"}</summary><form method="post" action="${back}"><input type="hidden" name="id" value="${d.id}"><input name="url" type="url" placeholder="https://…" value="${esc(d.url)}"><button name="act" value="linkset">บันทึก</button><button name="act" value="linkdel" onclick="return confirm('ลบช่องเอกสารนี้?')">ลบ</button></form></details></div>`;
+  const stat = (l, v, sub) => `<div class="st"><span>${l}</span><b>${v}</b><span class="s">${sub}</span></div>`;
   const html = `<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ระบบแอดมิน · Sky &amp; Sea Tycoon</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0f1825;color:#e5ecf5}main{max-width:900px;margin:auto;padding:16px}a{color:#ee9b45}h1{margin:6px 0 14px;text-align:center}h2{margin:22px 0 8px;font-size:19px}
 .f{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.f a{padding:6px 10px;border:1px solid #28394f;border-radius:8px;text-decoration:none}
@@ -239,21 +239,21 @@ button{background:#28394f;color:#e5ecf5;border:0;border-radius:8px;padding:6px 1
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.st{margin:0;display:flex;flex-direction:column;gap:4px}.st b{font-size:30px}
 .fb{background:#121d30;border:1px solid #28394f;border-radius:16px;padding:12px}
 @media (max-width:560px){.stats{grid-template-columns:1fr}}</style></head>
-<body><main><h1>🛠️ ระบบแอดมิน</h1><div style="text-align:right;margin-top:-8px" class="s">เข้าระบบเป็น <b>${esc(me.dev ? "ผู้พัฒนา" : "แอดมิน " + adminNo(me.id) + " · " + me.name)}</b> · <a href="/admin/logout">ออกจากระบบ</a></div>
-<h2>📄 เอกสาร</h2><div class="docs">${L.map(doc).join("")}
+<body><main><h1>ระบบแอดมิน</h1><div style="text-align:right;margin-top:-8px" class="s">เข้าระบบเป็น <b>${esc(me.dev ? "ผู้พัฒนา" : "แอดมิน " + adminNo(me.id) + " · " + me.name)}</b> · <a href="/admin/logout">ออกจากระบบ</a></div>
+<h2>เอกสาร</h2><div class="docs">${L.map(doc).join("")}
 <details class="dc add"><summary><b>＋ เพิ่มเอกสาร</b></summary><form method="post" action="${back}"><input name="title" placeholder="ชื่อเอกสาร" required maxlength="60"><input name="note" placeholder="คำอธิบายสั้น ๆ" maxlength="80"><input name="url" type="url" placeholder="https://… (ใส่ทีหลังได้)"><button name="act" value="linkadd">เพิ่ม</button></form></details></div>
-<h2>👥 ผู้เล่น (เว็บจริง)</h2><div class="stats">
-${stat("🟢", "กำลังออนไลน์อยู่", P.live.online + " คน", `ภาษาอังกฤษ ${P.live.en} คน · ในช่วง 7 นาทีล่าสุด`)}
-${stat("📅", "ผู้เล่น / วัน", P.live.today + " คน", `วันนี้ · คนใหม่ ${P.live.newToday} คน`)}
-${stat("🗓️", "ผู้เล่น / สัปดาห์", P.live.week + " คน", `7 วันล่าสุด · ทั้งหมด ${P.live.all} เครื่อง`)}</div>
-<div class="s" style="margin-top:6px">🧪 เว็บทดสอบ: ออนไลน์ ${P.test.online} · วันนี้ ${P.test.today} · ทั้งหมด ${P.test.all} · นับเป็นเครื่อง (คนเดียวเล่นสองเครื่องนับ 2) · กดรีเฟรชหน้านี้เพื่ออัปเดต</div>
-${me.dev ? `<h2>👤 จัดการแอดมิน</h2><div class="fb">${A.length ? A.map(a => `<div class="c ${a.status === "revoked" ? "d" : ""}"><b>${a.status === "pending" ? "🙋 ขอเป็นแอดมิน" : "แอดมิน " + adminNo(a.id)} · ${esc(a.name)}</b>
+<h2>ผู้เล่น (เว็บจริง)</h2><div class="stats">
+${stat("กำลังออนไลน์อยู่", P.live.online + " คน", `ภาษาอังกฤษ ${P.live.en} คน · ในช่วง 7 นาทีล่าสุด`)}
+${stat("ผู้เล่น / วัน", P.live.today + " คน", `วันนี้ · คนใหม่ ${P.live.newToday} คน`)}
+${stat("ผู้เล่น / สัปดาห์", P.live.week + " คน", `7 วันล่าสุด · ทั้งหมด ${P.live.all} เครื่อง`)}</div>
+<div class="s" style="margin-top:6px">เว็บทดสอบ: ออนไลน์ ${P.test.online} · วันนี้ ${P.test.today} · ทั้งหมด ${P.test.all} · นับเป็นเครื่อง (คนเดียวเล่นสองเครื่องนับ 2) · กดรีเฟรชหน้านี้เพื่ออัปเดต</div>
+${me.dev ? `<h2>จัดการแอดมิน</h2><div class="fb">${A.length ? A.map(a => `<div class="c ${a.status === "revoked" ? "d" : ""}"><b>${a.status === "pending" ? "ขอเป็นแอดมิน" : "แอดมิน " + adminNo(a.id)} · ${esc(a.name)}</b>
 <div class="s">${a.status === "pending" ? "ส่งคำขอ " + when(a.t) : a.status === "active" ? "อนุมัติ " + when(a.ok) + " · เข้าล่าสุด " + when(a.last) : "ยกเลิกแล้ว"}</div>
-<form method="post" action="${back}" style="margin-top:6px"><input type="hidden" name="id" value="${a.id}">${a.status === "pending" ? `<button name="act" value="adm_ok">✅ อนุมัติ (ได้เลข ${adminNo(a.id)})</button><button name="act" value="adm_no" onclick="return confirm('ปฏิเสธคำขอนี้?')">✕ ปฏิเสธ</button>` : a.status === "active" ? `<button name="act" value="adm_off" onclick="return confirm('ยกเลิกสิทธิ์แอดมิน ${adminNo(a.id)}?')">⛔ ยกเลิกสิทธิ์</button>` : `<button name="act" value="adm_del">🗑️ ลบออกจากรายการ</button>`}</form></div>`).join("") : `<div class="s">ยังไม่มีแอดมินคนอื่น · ส่งลิงก์ ${esc(url.origin)}/admin/join ให้คนที่จะเป็นแอดมิน เขาตั้งรหัสเองแล้วคำขอจะมาขึ้นที่นี่</div>`}</div>` : ""}
-<h2>💬 ความคิดเห็น</h2><div class="fb"><div class="s">${cnt.map(c => `${N[c.cat] || c.cat}: ${c.n} (อ่านแล้ว ${c.d || 0})`).join(" · ") || "ยังไม่มีความเห็น"}</div>
+<form method="post" action="${back}" style="margin-top:6px"><input type="hidden" name="id" value="${a.id}">${a.status === "pending" ? `<button name="act" value="adm_ok">อนุมัติ (ได้เลข ${adminNo(a.id)})</button><button name="act" value="adm_no" onclick="return confirm('ปฏิเสธคำขอนี้?')">ปฏิเสธ</button>` : a.status === "active" ? `<button name="act" value="adm_off" onclick="return confirm('ยกเลิกสิทธิ์แอดมิน ${adminNo(a.id)}?')">ยกเลิกสิทธิ์</button>` : `<button name="act" value="adm_del">ลบออกจากรายการ</button>`}</form></div>`).join("") : `<div class="s">ยังไม่มีแอดมินคนอื่น · ส่งลิงก์ ${esc(url.origin)}/admin/join ให้คนที่จะเป็นแอดมิน เขาตั้งรหัสเองแล้วคำขอจะมาขึ้นที่นี่</div>`}</div>` : ""}
+<h2>ความคิดเห็น</h2><div class="fb"><div class="s">${cnt.map(c => `${N[c.cat] || c.cat}: ${c.n} (อ่านแล้ว ${c.d || 0})`).join(" · ") || "ยังไม่มีความเห็น"}</div>
 <div class="f"><a href="/admin">ทั้งหมด</a>${CATS.map(c => `<a href="/admin?cat=${c}">${N[c]}</a>`).join("")}</div>
 ${rows.map(r => `<div class="c ${r.done ? "d" : ""}"><div class="s">#${r.id} · ${N[r.cat] || esc(r.cat)} · ${new Date(r.t).toLocaleString("th-TH", {timeZone: "Asia/Bangkok"})} · v${esc(r.ver)} · วันที่ ${esc(r.day)} · ${esc(r.dev)}</div><div class="m">${esc(r.msg)}</div>
-<form method="post" action="${back}"><input type="hidden" name="id" value="${r.id}"><button name="act" value="done">${r.done ? "↩️ ยังไม่อ่าน" : "✅ อ่านแล้ว"}</button><button name="act" value="del" onclick="return confirm('ลบความเห็นนี้?')">🗑️ ลบ</button></form></div>`).join("") || `<div class="s" style="padding:10px 0">ยังไม่มีความเห็นในหมวดนี้</div>`}</div>
+<form method="post" action="${back}"><input type="hidden" name="id" value="${r.id}"><button name="act" value="done">${r.done ? "ยังไม่อ่าน" : "อ่านแล้ว"}</button><button name="act" value="del" onclick="return confirm('ลบความเห็นนี้?')">ลบ</button></form></div>`).join("") || `<div class="s" style="padding:10px 0">ยังไม่มีความเห็นในหมวดนี้</div>`}</div>
 </main></body></html>`;
   return new Response(html, {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex"}});
 }
