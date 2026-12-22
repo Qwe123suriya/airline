@@ -539,8 +539,9 @@ const RIVALS=[_T("นภาคราม แอร์ไลน์"),_T("โกล
 /* Test server (test.skyseatycoon.com): new versions go here first. It shows a badge and has an admin panel for
    testing (money, skip days, unlock everything). The live site never shows either. Saves are separate (other domain). */
 const IS_TEST=/^test\./.test(location.hostname)||/airline-test/.test(location.hostname)||(!/^https?:$/.test(location.protocol)||location.hostname==="localhost")&&/[?&]stage=test/.test(location.search);
-const GAME_VERSION="1.73";
+const GAME_VERSION="1.74";
 const CHANGELOG=[
+ ["1.74",_T("22 ธ.ค. 2569"),[_T("แผนที่ตอนซูมออกดูง่ายขึ้น: จุดสนามบิน เครื่องบิน และตัวเลขเล็กลงตามการซูม สนามบินที่เบียดกันแสดงเฉพาะแห่งใหญ่ ซูมเข้าแล้วขึ้นครบ"),_T("เลื่อนและซูมแผนที่ลื่นขึ้น โดยเฉพาะตอนมีหลายเส้นทาง ขอบแผนที่ไม่หายระหว่างลาก · เปิดครบทุกภูมิภาคแล้ว หมอกจะหายไปทั้งแผนที่")]],
  ["1.73",_T("22 ธ.ค. 2569"),[_T("โมเดลเครื่องบินวาดใหม่ทั้ง 51 รุ่นตามสัดส่วนของรุ่นจริง: ใบพัดปีกสูง เครื่องยนต์ท้ายลำ หลังค่อมของ 747 สองชั้นของ A380 เครื่องยนต์ที่หางของ MD-11 และเครื่องความเร็วเหนือเสียงทรงปีกสามเหลี่ยม · รูปบนแผนที่ปรับตามด้วย"),_T("เริ่มเกมใหม่แบบสั้นลง: ตั้งชื่อ เลือกสีเครื่องบิน แล้วตอบ 3 คำถาม เกมจะเลือกสนามบินฐานที่ตรงกับคำตอบให้ ข้ามคำถามหรือเลือกเมืองเองก็ได้"),_T("ทุนตั้งต้นและราคาน้ำมันตอนเริ่มเกมเท่ากันทุกคน ฿100 ล้าน (ฐานที่ห่างไกลมากได้เพิ่มพอซื้อเครื่องที่บินถึงเมืองอื่น) เซฟเดิมเล่นต่อได้ตามปกติ"),_T("แผนแนะนำบนหน้าหลัก: กดครั้งเดียวซื้อเครื่องและเปิดเส้นทางแรกได้เลย และบอกก้าวต่อไปจนมี 3 เส้นทาง"),_T("ลดอิโมจิทั่วทั้งเกม เปลี่ยนเป็นไอคอนลายเส้นแบบเดียวกัน อ่านง่ายขึ้น")]],
  ["1.72",_T("8 ธ.ค. 2569"),[_T("จัดหน้าใหม่ทุกแท็บให้หาง่ายขึ้น เลื่อนน้อยลง"),_T("หน้าหลัก: กล่อง ต้องทำตอนนี้ รวมคำขอคู่ค้า ปัญหาเส้นทาง และภารกิจที่รับรางวัลได้ไว้ที่เดียว ข่าวแสดง 5 เรื่องล่าสุด กด “ดูทั้งหมด” เพื่อดูย้อนหลัง"),_T("บริษัท: แบ่งเป็นแท็บย่อย ภาพรวม · ลูกค้า · ร่วมมือ · แข่งขัน · พัฒนา มีจุดแดงเตือนเมื่อมีคำขอหรืออัปเกรดได้"),_T("เส้นทาง: ตัวกรอง ทั้งหมด · มีปัญหา · กำไรสูง · ขาดทุน เส้นทางที่มีปัญหาขึ้นก่อน ส่วน โอกาสใหม่ รวมเส้นทางน่าเปิดและคำขอของลูกค้า"),_T("สาขา: แสดงสนามบินน่าเปิด 3 อันดับแรก กดดูทั้งหมดได้ ฐานสำรองย้ายไปไว้ล่างสุด"),_T("ฝูงบิน: ปุ่มซื้อเครื่องอยู่บนสุด การตั้งค่าซ่อมอัตโนมัติย้ายไปไว้ใน ตั้งค่าฝูงบิน")]],
  ["1.71",_T("7 ธ.ค. 2569"),[_T("ฝูงบินและเรือ: กดหัวกลุ่มเพื่อพับหรือกางได้ (จอดว่าง · สำรอง · ซ่อม · ทำงาน) เครื่องที่ทำงานแบ่งกลุ่มตามเส้นทาง ฝูงใหญ่เริ่มแบบพับไว้ เลื่อนหาง่ายขึ้น · ปุ่ม ↕ พับ/กาง ทุกกลุ่มในครั้งเดียว · เกมจำว่าพับกลุ่มไหนไว้")]],
@@ -2546,10 +2547,10 @@ function renderPop(){const box=$(tab==="map"?"#mapfull":".mapbox");if(!pop||!box
 function bindMap(){
   const cv=$("#map");if(!cv)return;
   const pts=new Map();let moved=0,pinch=null;
-  const zoom=(f,ax,ay)=>{if(!view)return;const W=cv.clientWidth,H=cv.clientHeight,k=kOf(view.cy),sc=W/view.w;
+  const zoom=(f,ax,ay)=>{if(!view)return;mapBusy=performance.now();const W=cv.clientWidth,H=cv.clientHeight,k=kOf(view.cy),sc=W/view.w;
     const lon=view.cx+(ax-W/2)/(k*sc),lat=view.cy-(ay-H/2)/sc;view.w=clampW(view.w*f,view.cy);const sc2=W/view.w;
     view.cx=lon-(ax-W/2)/(k*sc2);view.cy=clamp(lat+(ay-H/2)/sc2,-55,70);setCam("manual")};
-  const pan=(dx,dy)=>{if(!view)return;if(pop)closePop();const sc=cv.clientWidth/view.w;view.cx-=dx/(kOf(view.cy)*sc);view.cy=clamp(view.cy+dy/sc,-55,70);setCam("manual")};
+  const pan=(dx,dy)=>{if(!view)return;mapBusy=performance.now();if(pop)closePop();const sc=cv.clientWidth/view.w;view.cx-=dx/(kOf(view.cy)*sc);view.cy=clamp(view.cy+dy/sc,-55,70);setCam("manual")};
   const rel=(x,y)=>{const b=cv.getBoundingClientRect(),k=cv.clientWidth/(b.width||1);return [(x-b.left)*k,(y-b.top)*k]};   // k undoes the font-size zoom of the page
   // touch: one finger drags, two fingers pinch-zoom around their midpoint, a short tap selects
   let T=null;
@@ -2583,7 +2584,7 @@ function bindMap(){
   const wb2=$("#worldbtn");if(wb2)wb2.onclick=()=>{S.ui_world=!S.ui_world;if(S.ui_world)S.ui_rank=false;save();const wp=$("#worldpanel");wp.hidden=!S.ui_world;if(S.ui_world)wp.innerHTML=worldHTML();wb2.classList.toggle("on",S.ui_world);const rp=$("#rankpanel");if(rp&&S.ui_world){rp.hidden=true;$("#rankbtn").classList.remove("on")}};
   const rpn=$("#rankpanel");if(rpn)rpn.onclick=e=>{const b=e.target.closest("[data-mrace]");if(!b)return;e.stopPropagation();S.ui_mrace=b.dataset.mrace;save();rpn.innerHTML=rankPanelHTML()};
   const rb=$("#rankbtn");if(rb)rb.onclick=()=>{S.ui_rank=!S.ui_rank;if(S.ui_rank){S.ui_world=false;const wp=$("#worldpanel");if(wp)wp.hidden=true;const w3=$("#worldbtn");if(w3)w3.classList.remove("on")}save();const rp=$("#rankpanel");rp.hidden=!S.ui_rank;if(S.ui_rank)rp.innerHTML=rankPanelHTML();rb.classList.toggle("on",S.ui_rank);rb.setAttribute("aria-expanded",S.ui_rank)}}
-function setCam(m,focus){camMode=m;camFocus=focus||null;$$("[data-cam]").forEach(b=>b.classList.toggle("on",b.dataset.cam===m))}
+function setCam(m,focus){if(m==="manual"&&camMode===m)return;camMode=m;camFocus=focus||null;$$("[data-cam]").forEach(b=>b.classList.toggle("on",b.dataset.cam===m))}
 function refreshAirports(){const el=$("#aplist");if(el)el.innerHTML=airportListHTML();const mi=$("#mapinfo");if(mi)mi.hidden=true;bindAirports()}
 // tiny inline chart of the last days' profit (green above zero, red below)
 // how full: a plain number, coloured (green when well filled, amber when half empty, red when mostly empty)
@@ -4461,7 +4462,7 @@ function resetSheet(){const L=S.last||{};return head(_T("เริ่มเก�
   <label class="tg"><input type="checkbox" id="keepname" checked> ใช้ชื่อ ${esc(S.name)} และรหัส ${esc(S.code)} เหมือนเดิม</label>
   <div class="row"><button class="btn" style="flex:1" data-x>ยกเลิก</button><button class="btn danger" style="flex:1.3" id="yes">ลบและเริ่มใหม่</button></div>`}
 resetSheet.bind=()=>{$("#yes").onclick=async()=>{if(S&&!S.over)await backupNow("reset");const keep=$("#keepname")&&$("#keepname").checked,nm=S.name,cd=S.code,lv={...S.livery};
-  S=null;save();sheetFn=null;pendingDec=null;selCity=null;view=null;baseCv=null;baseKey="";tab="home";document.body.classList.remove("onmap");
+  S=null;save();sheetFn=null;pendingDec=null;selCity=null;view=null;baseCv=null;baseKey="";baseView=null;tab="home";document.body.classList.remove("onmap");
   rollFate();if(keep){fate.name=nm;fate.code=cd;fate.lv=lv}window.scrollTo(0,0);renderApp()}};
 function showOver(){const fn=()=>_T`<h2>${esc(S.name)} ล้มละลาย</h2><p class="muted" style="margin:0">เงินสดติดลบต่อเนื่อง 30 วัน ธนาคารเข้ายึดกิจการในวันที่ ${S.day+1}</p>
   <div class="kv"><div><div class="k">อยู่รอดได้</div><div class="v">${S.day} วัน</div></div><div><div class="k">ผู้โดยสารรวม</div><div class="v">${S.totPax.toLocaleString()}</div></div>
@@ -4583,143 +4584,167 @@ function drawAircraft(x,pos,ang,m,scale,col,edge,alt){const sz=(.55+m.len/80)*sc
   if(sz*20>12){x.fillStyle="#22364E";x.fill(P.win)}
   if(sz*20>10)for(const [nx,ny,nc] of P.nav){x.fillStyle=nc;x.beginPath();x.arc(nx,ny,.55,0,7);x.fill()}
   x.restore()}
-let animDay=0, view=null, landCv=null, landKey="", baseCv=null, baseKey="", baseView=null, lastCamKey="", camMoveT=0, mapHits=[], selCity=null, camMode="world", camFocus=null, fogCv=null, fogKey="", unlockAnim=null;
+let animDay=0, view=null, mapHits=[], selCity=null, camMode="world", camFocus=null, unlockAnim=null;
+/* The map is two canvases. #mapbase holds everything that stands still (sea, land, fog, night, route lines). It is drawn larger than
+   the screen, so while a finger drags or pinches it only slides and scales — an exact fit, because the projection is linear.
+   #map on top holds what moves (airports, aircraft, ships, labels) and is redrawn every frame. */
+let landCv=null, landKey="", lineCv=null, lineKey="", fogCv=null, fogKey="", baseCv=null, baseKey="", baseView=null, lastCamKey="", camMoveT=0, mapBusy=-1e9, mapBuilt=false;
 const kOf=cy=>Math.cos(clamp(cy,-60,60)*Math.PI/180);
 const clampW=(w,cy)=>clamp(w,5,370*kOf(cy));
+const LODP=new Map(),LOD_TOL=[.35,.15,0];
+// one ring or border as a path in degrees, with fewer points when far out (built once, then reused by every redraw)
+function lodPath(R,lv){let a=LODP.get(R);if(!a)LODP.set(R,a=[]);if(a[lv])return a[lv];const p=R.p,tol=LOD_TOL[lv],q=new Path2D(),n=p.length;let lx=p[0],ly=p[1];q.moveTo(lx,ly);
+  for(let i=2;i<n;i+=2){const X=p[i],Y=p[i+1];if(i<n-2&&Math.abs(X-lx)<tol&&Math.abs(Y-ly)<tol)continue;q.lineTo(X,Y);lx=X;ly=Y}return a[lv]=q}
+// theme colours, read once a second instead of dozens of times per frame
+const MCSS={t:-1e9,k:"",c:{}};
+function mcss(n){const now=performance.now(),k=document.documentElement.dataset.theme||"";if(now-MCSS.t>1000||k!==MCSS.k){MCSS.t=now;MCSS.k=k;MCSS.c={}}return MCSS.c[n]??(MCSS.c[n]=cssv(n))}
+// small aircraft are drawn once per type, size and livery, then stamped (rotated) wherever they fly
+const PLSP=new Map();
+function stampAircraft(x,pos,ang,m,scale,col,edge,alt){const sz=(.55+m.len/80)*scale,q=Math.round(Math.log(sz)/.06),s0=Math.exp(q*.06),dpr=Math.min(2,window.devicePixelRatio||1),up=alt>0?Math.max(1,Math.round(alt*4)):0,key=[m.id,q,col,livPat(S.livery),dpr].join("|");
+  let c=PLSP.get(key);if(!c){if(PLSP.size>400)PLSP.clear();const half=Math.ceil(14*Math.max(1,m.a.sr*.8)*s0)+3,cv=document.createElement("canvas"),res=dpr*1.5;cv.width=cv.height=Math.ceil(half*2*res);
+    const g=cv.getContext("2d");g.setTransform(res,0,0,res,0,0);drawAircraft(g,[half,half],0,m,s0/(.55+m.len/80),col,edge,0);
+    const sh=document.createElement("canvas");sh.width=sh.height=cv.width;const h=sh.getContext("2d");h.drawImage(cv,0,0);h.globalCompositeOperation="source-in";h.fillStyle="rgb(10,20,40)";h.fillRect(0,0,sh.width,sh.height);PLSP.set(key,c={cv,sh,half})}
+  const f=sz/s0,d=c.half*2*f,o=-c.half*f;
+  if(up&&sz>.5){x.save();x.translate(pos[0]+alt*2.5,pos[1]+alt*3.5);x.rotate(ang);x.globalAlpha=.1*alt;x.drawImage(c.sh,o,o,d,d);x.restore()}
+  x.save();x.translate(pos[0],pos[1]);x.rotate(ang);x.globalAlpha=1;x.drawImage(c.cv,o,o,d,d);x.restore()}
+// which airports get a dot: zoomed out, crowded ones step back behind the bigger airport next to them and return as you zoom in
+const APSHOW={k:"",s:null};
+function airportsToShow(shown,sc){const b=Math.round(Math.log2(sc)*3),key=b+"|"+[...shown].join()+"|"+S.unlocked.length;if(APSHOW.k===key)return APSHOW.s;
+  const s=Math.pow(2,b/3),gap=clamp(13-s*1.1,0,12)/s,out=new Set(shown),kept=[...shown].map(c=>city(c)).filter(Boolean);
+  if(!gap)for(const c of CITIES)out.add(c.c);
+  else for(const c of CITIES.slice().sort((a,b)=>(isOpen(b.c)-isOpen(a.c))||b.w-a.w)){if(out.has(c.c))continue;const k=kOf(c.lat);
+    if(kept.some(o=>{let dx=Math.abs(o.lon-c.lon);if(dx>180)dx=360-dx;return Math.hypot(dx*k,o.lat-c.lat)<gap}))continue;kept.push(c);out.add(c.c)}
+  APSHOW.k=key;APSHOW.s=out;return out}
+// a route on the map: a straight line between the airports with a gentle bow, as a formula (0 = from, 1 = destination)
+function bowOf(A,B,cargo){const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,ny0=dx/L,s=(ny0>0?-1:1)*Math.min(L*(cargo?.14:.12),22+L*.07),nx=-dy/L*s,ny=ny0*s;
+  const at=t=>{const o=Math.sin(Math.PI*t);return [A[0]+dx*t+nx*o,A[1]+dy*t+ny*o]};
+  return {A,B,L,at,dir:t=>{const o=Math.PI*Math.cos(Math.PI*t);return Math.atan2(dy+ny*o,dx+nx*o)},get out(){const p=[];for(let i=0;i<=48;i++)p.push(at(i/48));return p}}}
+const seaLL=sp=>{if(sp.ll)return sp.ll;let pv=null;return sp.ll=sp.pts.map(q=>{let lo=q[1];if(pv!=null){while(lo-pv>180)lo-=360;while(lo-pv<-180)lo+=360}pv=lo;return [lo,q[0]]})};
+const SHIP_HULL=new Path2D("M11 0C10-1.3 8.3-2.2 6.2-2.2H-9.2Q-10.4-2.2-10.4-1V1Q-10.4 2.2-9.2 2.2H6.2C8.3 2.2 10 1.3 11 0Z"),SHIP_DECK=new Path2D("M7.4-1.7H-8.4V1.7H7.4Z");
+let fogHole=null;
 function drawMap(){
-  const cv=$("#map");if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
-  if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  const cv=$("#map"),bcv=$("#mapbase");if(!cv||!bcv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
-  const hub=city(S.hub),asp=W/H;
-  const routes=visRoutes().map(r=>({r,pts:gcPath(city(r.from),city(r.dest))}));
+  const hub=city(S.hub),asp=W/H,sea=vmode()==="sea",air=vmode()==="air",now=performance.now();
+  const routes=sea?[]:visRoutes().map(r=>({r,pts:gcPath(city(r.from),city(r.dest))}));
   let tgt=null;
   if(camMode==="world")tgt={cx:hub.lon,cy:18,w:360*kOf(18)};
   else if(camMode==="fit"||camMode==="focus"){
     let pts=[...S.bases.map(c=>[ulon(city(c).lon),city(c).lat])];
     if(camMode==="focus"&&camFocus)pts=camFocus.map(c=>[ulon(city(c).lon),city(c).lat]);
-    else if(vmode()==="sea"){pts=[];for(const l of S.lanes){let pv=null;for(const q of seaPath(l.from,l.to).pts){let lo=pv==null?ulon(q[1]):q[1];if(pv!=null){while(lo-pv>180)lo-=360;while(lo-pv<-180)lo+=360}pv=lo;pts.push([lo,q[0]])}}
+    else if(sea){pts=[];for(const l of S.lanes)for(const [lo,la] of seaLL(seaPath(l.from,l.to)))pts.push([lo,la]);
       if(!pts.length)for(const pt of PORTS)if(portOpen(pt.c))pts.push([ulon(pt.lon),pt.lat]);if(!pts.length)pts=[[ulon(city(S.hub).lon),city(S.hub).lat]]}
     else{for(const {pts:p} of routes)for(let i=0;i<p.length;i+=4)pts.push(p[i]);
       if(vmode()==="all")for(const l of S.lanes)for(const q of seaPath(l.from,l.to).pts)pts.push([ulon(q[1]),q[0]]);
       if(S.routes.length<2)for(const c of CITIES)if(isOpen(c.c))pts.push([ulon(c.lon),c.lat])}
     {const ref=pts[0][0];pts=pts.map(p=>{let l=p[0];while(l-ref>180)l-=360;while(l-ref<-180)l+=360;return [l,p[1]]})}
-    let lo=Math.min(...pts.map(p=>p[0])),hi=Math.max(...pts.map(p=>p[0])),la=Math.min(...pts.map(p=>p[1])),lb=Math.max(...pts.map(p=>p[1]));
+    let lo=Infinity,hi=-Infinity,la=Infinity,lb=-Infinity;for(const p of pts){lo=Math.min(lo,p[0]);hi=Math.max(hi,p[0]);la=Math.min(la,p[1]);lb=Math.max(lb,p[1])}
     const cy0=(la+lb)/2,k0=kOf(cy0);let w0=(hi-lo)*k0*1.15+8,h0=(lb-la)*1.15+8;if(w0/h0<asp)w0=h0*asp;
     tgt={cx:(lo+hi)/2,cy:cy0,w:clampW(w0,cy0)}}
   if(!view){view={...(tgt||{cx:hub.lon,cy:18,w:360*kOf(18)})}}
   else if(tgt){if(reduce)Object.assign(view,tgt);else for(const kk in tgt){let d=tgt[kk]-view[kk];if(kk==="cx"){while(d>180)d-=360;while(d<-180)d+=360}view[kk]=Math.abs(d)<.003?view[kk]+d:view[kk]+d*.12}}
   view.cx=ulon(view.cx);
-  const {cx,cy}=view,k=kOf(cy);let w=view.w,h=w/asp;const sc=W/w;
-  const PX=(lon,lat)=>[W/2+(lon-cx)*k*sc,H/2-(lat-cy)*sc];
+  const {cx,cy}=view,k=kOf(cy),w=view.w,sc=W/w,kx=k*sc;
+  const PX=(lon,lat)=>[W/2+(lon-cx)*kx,H/2-(lat-cy)*sc];
   // everything is drawn at the copy of the world nearest the camera (the map wraps east–west), so airports
   // and routes on the far side of the date line / the hub's antipode don't vanish
   const vlon=lon=>{let l=lon;while(l-cx>180)l-=360;while(l-cx<-180)l+=360;return l};
-  for(const o of routes){const p=o.pts,m=p[p.length>>1][0],d=vlon(m)-m;if(d)o.pts=p.map(q=>[q[0]+d,q[1]])}
-  const zf=clamp(.5+sc*.025,.55,1.15),zp=clamp(.3+Math.sqrt(sc)*.17,.42,1.2); // route lines / aircraft grow a little as you zoom in
-  const lon0=cx-w/k/2,lon1=cx+w/k/2,lat0=cy-h/2,lat1=cy+h/2;
-  const col={sea:cssv("--sea"),land:cssv("--land"),border:cssv("--border"),grid:cssv("--grid")};
-  // static layer: sea, graticule, land, borders — redrawn only when the camera or theme changes
-  const key=[cx.toFixed(3),cy.toFixed(3),w.toFixed(3),W,H,dpr,col.land].join(),tnow0=performance.now();
-  // while the camera moves, slide the cached background with a CSS transform; redraw it properly once the camera rests
-  if(key!==lastCamKey){lastCamKey=key;camMoveT=tnow0}
-  const bcv0=$("#mapbase"),camIdle=tnow0-camMoveT>140||!baseView||bcv0!==baseCv||(unlockAnim&&tnow0-unlockAnim.t0<1800);
-  if(key!==landKey&&camIdle){landKey=key;
-    if(!landCv)landCv=document.createElement("canvas");landCv.width=W*dpr;landCv.height=H*dpr;
-    const g=landCv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
-    g.fillStyle=col.sea;g.fillRect(0,0,W,H);
-    const step=w>150?30:w>60?15:5;g.strokeStyle=col.grid;g.lineWidth=1;g.globalAlpha=.6;g.beginPath();
-    for(let ln=Math.ceil(lon0/step)*step;ln<=lon1;ln+=step){const [px]=PX(ln,0);g.moveTo(px,0);g.lineTo(px,H)}
-    for(let lt=Math.ceil(lat0/step)*step;lt<=lat1;lt+=step){const [,py]=PX(0,lt);g.moveTo(0,py);g.lineTo(W,py)}
+  const seen=(px,py,m)=>px>-m&&px<W+m&&py>-m&&py<H+m;
+  // sizes follow the zoom: 0 = whole world on a phone, 1 = a country or closer
+  const far=clamp((sc-1)/5,0,1),zf=clamp(.42+sc*.035,.45,1.15),zp=clamp(.1+Math.sqrt(sc)*.24,.34,1.2);
+  const routeCol=mcss("--route"),cargoCol=mcss("--cargo"),acc=mcss("--accent"),ink=mcss("--ink"),mut=mcss("--muted"),bad=mcss("--bad"),warn=mcss("--warn"),paper=mcss("--paper"),portCol=mcss("--port"),seaCol=mcss("--sea"),landCol=mcss("--land"),brd=mcss("--border");
+
+  /* ---- still layer ---- */
+  const camKey=[cx.toFixed(3),cy.toFixed(3),w.toFixed(3)].join();if(camKey!==lastCamKey){lastCamKey=camKey;camMoveT=now}
+  const rest=now-camMoveT>140&&now-mapBusy>350,anim=unlockAnim&&now-unlockAnim.t0<1800?unlockAnim:null;if(!anim)unlockAnim=null;
+  // spare margin around the screen, within a pixel budget so big desktop screens stay cheap
+  const mg=clamp((Math.sqrt(3.6e6/(W*H*dpr*dpr))-1)/2,.06,.45),mx=Math.round(W*mg),my=Math.round(H*mg),bw=W+mx*2,bh=H+my*2,size=[W,H,dpr].join();
+  const slide=v=>{const sx=kx/v.kx,sy=sc/v.sc,tx=(((v.cx-cx+540)%360+360)%360-180)*kx,ty=(cy-v.cy)*sc;return {sx,sy,tx,ty,ok:Math.abs(tx)<=bw/2*sx-W/2+.5&&Math.abs(ty)<=bh/2*sy-H/2+.5&&sy<1.6&&sy>.6}};
+  let V=baseView,mv=V&&V.size===size?slide(V):null;
+  if(!mv||!mv.ok||(rest&&(V.q<dpr||Math.abs(mv.sy-1)>.004||Math.abs(mv.sx-1)>.004||Math.abs(mv.tx)>mx*.7||Math.abs(mv.ty)>my*.7))){const crisp=rest||!V;
+    // redrawn mid-drag: a lighter copy that reaches ahead in the direction of travel; the sharp one follows when the finger rests
+    const ahead=!crisp&&mv&&mv.sy<1.6&&mv.sy>.6?.75:0;V={cx:cx-Math.sign(ahead&&Math.abs(mv.tx)>mx*.4?mv.tx:0)*mx*ahead/kx,cy:cy+Math.sign(ahead&&Math.abs(mv.ty)>my*.4?mv.ty:0)*my*ahead/sc,sc,kx,size,q:crisp?dpr:1};mv=slide(V)}
+  const moved=V!==baseView,vk=moved?(V.id=[camKey,size,now].join()):V.id,BX=(lon,lat)=>[bw/2+(lon-V.cx)*V.kx,bh/2-(lat-V.cy)*V.sc],b0=V.cx-bw/2/V.kx,b1=V.cx+bw/2/V.kx,c0=V.cy-bh/2/V.sc,c1=V.cy+bh/2/V.sc;
+  const layer=(c,q)=>{c=c||document.createElement("canvas");const a=Math.round(bw*q),b=Math.round(bh*q);if(c.width!==a||c.height!==b){c.width=a;c.height=b}const g=c.getContext("2d");g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,bw,bh);return [c,g]};
+  const lk=vk+landCol;
+  if(lk!==landKey){landKey=lk;let g;[landCv,g]=layer(landCv,V.q);g.fillStyle=seaCol;g.fillRect(0,0,bw,bh);
+    const step=w>150?30:w>60?15:5;g.strokeStyle=mcss("--grid");g.lineWidth=1;g.globalAlpha=.6;g.beginPath();
+    for(let ln=Math.ceil(b0/step)*step;ln<=b1;ln+=step){const px=BX(ln,0)[0];g.moveTo(px,0);g.lineTo(px,bh)}
+    for(let lt=Math.ceil(c0/step)*step;lt<=c1;lt+=step){const py=BX(0,lt)[1];g.moveTo(0,py);g.lineTo(bw,py)}
     g.stroke();g.globalAlpha=1;
-    const minPx=.8/(k*sc);
-    const trace=(set,close)=>{g.beginPath();for(const off of [-360,0,360])for(const R of set){
-      if(R.x1+off<lon0||R.x0+off>lon1||R.y1<lat0||R.y0>lat1)continue;
-      if(R.x1-R.x0<minPx&&R.y1-R.y0<minPx)continue;
-      const p=R.p;let [sx,sy]=PX(p[0]+off,p[1]);g.moveTo(sx,sy);
-      for(let i=2;i<p.length;i+=2){const [qx,qy]=PX(p[i]+off,p[i+1]);g.lineTo(qx,qy)}if(close)g.closePath()}};
-    trace(RINGS,true);g.fillStyle=col.land;g.fill();g.strokeStyle=col.border;g.lineWidth=.8;g.stroke();
-    trace(BORDERS,false);g.strokeStyle=col.border;g.lineWidth=.6;g.setLineDash([2,2]);g.stroke();g.setLineDash([])}
-  // fog of war over regions not yet unlocked
-  const now=performance.now(),anim=unlockAnim&&now-unlockAnim.t0<1800?unlockAnim:null;if(!anim)unlockAnim=null;
-  const fkey=[landKey,S.unlocked.join(),anim?now:0,cssv("--fog")].join();
-  if(fkey!==fogKey&&camIdle){fogKey=fkey;if(!fogCv)fogCv=document.createElement("canvas");fogCv.width=W*dpr;fogCv.height=H*dpr;
-    const f=fogCv.getContext("2d");f.setTransform(dpr,0,0,dpr,0,0);f.globalCompositeOperation="source-over";
-    f.fillStyle=cssv("--fog");f.fillRect(0,0,W,H);
-    f.strokeStyle=cssv("--border");f.globalAlpha=.35;f.lineWidth=1;f.beginPath();for(let i=-H;i<W;i+=9){f.moveTo(i,H);f.lineTo(i+H,0)}f.stroke();f.globalAlpha=1;
+    const lv=V.sc<2.2?0:V.sc<6?1:2,minDeg=1/V.sc,each=(set,f)=>{for(const off of [-720,-360,0,360,720]){let on=false;for(const R of set){if(R.x1+off<b0||R.x0+off>b1||R.y1<c0||R.y0>c1||(R.x1-R.x0<minDeg&&R.y1-R.y0<minDeg))continue;
+        if(!on){on=true;g.save();g.translate(bw/2,bh/2);g.scale(V.kx,-V.sc);g.translate(off-V.cx,-V.cy)}f(lodPath(R,lv))}if(on)g.restore()}};
+    g.lineJoin="round";g.fillStyle=landCol;g.strokeStyle=brd;g.lineWidth=.8/V.sc;each(RINGS,p=>{g.fill(p);g.stroke(p)});
+    g.lineWidth=.6/V.sc;g.setLineDash([2/V.sc,2/V.sc]);if(V.sc>1.6)each(BORDERS,p=>g.stroke(p));g.setLineDash([])}
+  // fog over regions not yet unlocked (soft, so one pixel per point is enough); none once the whole world is open
+  const foggy=S.unlocked.length<REGIONS.length||!!anim,fk=vk+[S.unlocked.join(),anim?now:0,mcss("--fog"),foggy].join();
+  if(fk!==fogKey){fogKey=fk;if(foggy){let f;[fogCv,f]=layer(fogCv,1);
+    if(!fogHole){fogHole=document.createElement("canvas");fogHole.width=fogHole.height=128;const h=fogHole.getContext("2d"),gr=h.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"#000");gr.addColorStop(.6,"#000");gr.addColorStop(1,"rgba(0,0,0,0)");h.fillStyle=gr;h.fillRect(0,0,128,128)}
+    f.fillStyle=mcss("--fog");f.fillRect(0,0,bw,bh);
     f.globalCompositeOperation="destination-out";
     for(const R of REGIONS){if(!S.unlocked.includes(R.id))continue;
       let m=1;if(anim&&anim.id===R.id){const t=clamp((now-anim.t0)/1600,0,1);m=1-(1-t)**3}
-      const rad=R.r/111*sc*m;if(rad<1)continue;
-      for(const cc of R.c){const c=city(cc);for(const off of [-360,0,360]){const [px,py]=PX(vlon(c.lon)+off,c.lat);if(px<-rad||px>W+rad)continue;
-        const g=f.createRadialGradient(px,py,0,px,py,rad);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.6,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");
-        f.fillStyle=g;f.beginPath();f.arc(px,py,rad,0,7);f.fill()}}}
-    f.globalCompositeOperation="source-over"}
-  // static layers (land, fog, night) go on a separate canvas under the animated one; it only redraws when something there changes
-  const bcv=$("#mapbase"),nightOn=S.night!==false&&speed<10,nightKey=nightOn?Math.floor(animDay*48):"n",rsig=bm()+vmode()+"|"+S.routes.map(r=>r.id+"."+r.planes.length+(grounded(r.dest)||grounded(r.from)?"g":"")).join()+"|"+S.lanes.map(l=>l.id+"."+l.ships.length).join()+"|"+suezShut()+"|"+S.livery.tail,bkey=landKey+"|"+fogKey+"|"+nightKey+"|"+rsig;let SX=null;
-  if(bcv&&camIdle&&(bkey!==baseKey||bcv!==baseCv||bcv.width!==W*dpr||bcv.height!==H*dpr)){baseKey=bkey;baseCv=bcv;baseView={cx,cy,w,k};bcv.style.transform="";bcv.width=W*dpr;bcv.height=H*dpr;const bx=bcv.getContext("2d");bx.setTransform(1,0,0,1,0,0);bx.drawImage(landCv,0,0);bx.drawImage(fogCv,0,0);bx.setTransform(dpr,0,0,dpr,0,0);
-    if(nightOn){
-  // day / night — sun position from the game clock (hub local time)
-  const date=new Date(START);date.setDate(date.getDate()+S.day);
-  const doy=Math.floor((date-new Date(date.getFullYear(),0,0))/864e5);
-  let dec=-23.44*Math.cos(2*Math.PI/365*(doy+10));if(Math.abs(dec)<.5)dec=.5;
-  const utc=((animDay%1)*24-hub.lon/15+48)%24,sunLon=-15*(utc-12),r=Math.PI/180;
-  bx.beginPath();bx.moveTo(0,dec>0?H:0);
-  for(let px=0;px<=W;px+=4){const lon=cx+(px-W/2)/(k*sc),lat=Math.atan(-Math.cos((lon-sunLon)*r)/Math.tan(dec*r))/r;bx.lineTo(px,PX(0,lat)[1])}
-  bx.lineTo(W,dec>0?H:0);bx.closePath();bx.fillStyle=cssv("--night");bx.fill();
-    }SX=bx}
-  if(bcv&&baseView&&!camIdle){const sc0=W/baseView.w,s1=sc/sc0,tx=(((baseView.cx-cx+540)%360+360)%360-180)*k*sc,ty=(cy-baseView.cy)*sc;bcv.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s1.toFixed(4)})`}
-  else if(bcv&&camIdle&&bcv.style.transform)bcv.style.transform="";
-  x.clearRect(0,0,W,H);
-  if(!bcv){x.drawImage(landCv,0,0,W,H);x.drawImage(fogCv,0,0,W,H)}
+      const rad=R.r/111*V.sc*m;if(rad<1)continue;
+      for(const cc of R.c){const c=city(cc);for(const off of [-360,0,360]){const [px,py]=BX(c.lon+off,c.lat);if(px<-rad||px>bw+rad||py<-rad||py>bh+rad)continue;f.drawImage(fogHole,px-rad,py-rad,rad*2,rad*2)}}}
+    f.globalCompositeOperation="source-over"}}
+  // sea lanes and route lines, at every copy of the world that the layer covers
+  const lnk=vk+[bm(),vmode(),S.livery.tail,routeCol,suezShut(),S.lanes.map(l=>l.id+"."+l.ships.length).join(),routes.map(({r})=>r.id+"."+(r.planes.length?1:0)+(grounded(r.dest)||grounded(r.from)?"g":"")).join()].join("|");
+  if(lnk!==lineKey){lineKey=lnk;let g;[lineCv,g]=layer(lineCv,V.q);g.lineCap="round";g.lineJoin="round";
+    const copies=(p,f)=>{let a=Infinity,b=-Infinity;for(const q of p){a=Math.min(a,q[0]);b=Math.max(b,q[0])}for(const off of [-720,-360,0,360,720])if(b+off>=b0-2&&a+off<=b1+2)f(off)};
+    if(!air)for(const l of S.lanes){const ll=seaLL(seaPath(l.from,l.to));copies(ll,off=>{g.beginPath();ll.forEach((q,i)=>{const [px,py]=BX(q[0]+off,q[1]);i?g.lineTo(px,py):g.moveTo(px,py)});
+      if(l.ships.length){g.strokeStyle=paper;g.globalAlpha=.55;g.lineWidth=5*zf;g.stroke();g.strokeStyle=portCol;g.globalAlpha=.95;g.lineWidth=2.2*zf;g.stroke();
+        if(far>.2){g.strokeStyle="#FFFFFF";g.globalAlpha=.7;g.lineWidth=.9*zf;g.setLineDash([2*zf,12*zf]);g.stroke();g.setLineDash([])}}
+      else{g.strokeStyle=portCol;g.globalAlpha=.4;g.lineWidth=1.4*zf;g.setLineDash([5*zf,5*zf]);g.stroke();g.setLineDash([])}
+      g.globalAlpha=1})}
+    for(const {r,pts:p} of routes){const E=p[p.length-1],cargo=rkind(r)==="cargo",gd=grounded(r.dest)||grounded(r.from),on=r.planes.length;
+      copies([p[0],E],off=>{const A=BX(p[0][0]+off,p[0][1]),B=BX(E[0]+off,E[1]),C=bowOf(A,B,cargo);g.beginPath();C.out.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));
+        if(on&&!gd){g.strokeStyle=paper;g.lineWidth=5*zf;g.globalAlpha=.6*(.4+.6*far);g.stroke();g.globalAlpha=1;
+          const rc=cargo?cargoCol:routeCol,gr=g.createLinearGradient(A[0],A[1],B[0],B[1]);gr.addColorStop(0,acc);gr.addColorStop(.18,rc);gr.addColorStop(1,rc);g.strokeStyle=gr;g.lineWidth=2.3*zf;g.stroke();
+          if(far>.2){g.strokeStyle="#FFFFFF";g.globalAlpha=.6;g.lineWidth=.9*zf;g.setLineDash([1.5*zf,13*zf]);g.stroke();g.setLineDash([])}}
+        else{g.strokeStyle=gd?bad:routeCol;g.lineWidth=1.3*zf;g.setLineDash([5,5]);g.globalAlpha=.5;g.stroke();g.setLineDash([])}
+        g.globalAlpha=1})}}
+  const nightOn=S.night!==false&&speed<10,nk=!nightOn?"n":!rest&&!moved&&bcv===baseCv?baseKey.split("~")[1]:String(Math.floor(animDay*48)),bkey=[landKey,fogKey,lineKey].join("|")+"~"+nk;
+  if(bkey!==baseKey||bcv!==baseCv){baseKey=bkey;baseCv=bcv;baseView=V;mapBuilt=true;
+    const a=Math.round(bw*V.q),b=Math.round(bh*V.q);if(bcv.width!==a||bcv.height!==b){bcv.width=a;bcv.height=b}
+    Object.assign(bcv.style,{left:-mx+"px",top:-my+"px",width:bw+"px",height:bh+"px"});
+    const g=bcv.getContext("2d");g.setTransform(1,0,0,1,0,0);g.drawImage(landCv,0,0);if(foggy)g.drawImage(fogCv,0,0,a,b);
+    if(nightOn){// day / night — sun position from the game clock (hub local time)
+      g.setTransform(V.q,0,0,V.q,0,0);const date=new Date(START);date.setDate(date.getDate()+S.day);
+      const doy=Math.floor((date-new Date(date.getFullYear(),0,0))/864e5);let dec=-23.44*Math.cos(2*Math.PI/365*(doy+10));if(Math.abs(dec)<.5)dec=.5;
+      const utc=((animDay%1)*24-hub.lon/15+48)%24,sunLon=-15*(utc-12),r=Math.PI/180;
+      g.beginPath();g.moveTo(0,dec>0?bh:0);
+      for(let px=0;px<bw+6;px+=6){const lon=V.cx+(px-bw/2)/V.kx,lat=Math.atan(-Math.cos((lon-sunLon)*r)/Math.tan(dec*r))/r;g.lineTo(px,BX(0,lat)[1])}
+      g.lineTo(bw+6,dec>0?bh:0);g.closePath();g.fillStyle=mcss("--night");g.fill();g.setTransform(1,0,0,1,0,0)}
+    g.drawImage(lineCv,0,0)}
+  {const one=Math.abs(mv.sx-1)<.0005&&Math.abs(mv.sy-1)<.0005,sn=v=>one?Math.round(v*dpr)/dpr:+v.toFixed(2),tf=`translate(${sn(mv.tx)}px,${sn(mv.ty)}px)`+(one?"":` scale(${mv.sx.toFixed(5)},${mv.sy.toFixed(5)})`);if(bcv.style.transform!==tf)bcv.style.transform=tf}
 
-
-  const routeCol=cssv("--route"),cargoCol=cssv("--cargo"),acc=cssv("--accent"),ink=cssv("--ink"),mut=cssv("--muted"),bad=cssv("--bad"),warn=cssv("--warn"),paper=cssv("--paper");
-  // sea lanes and ports (under the air routes)
-  const portCol=cssv("--port"),laneScr=new Map(),portHitsTmp=[];
-  const unwrapPts=pts=>{let pv=vlon(pts[0][1]);return pts.map((q,i)=>{let lo=q[1];if(i===0)lo=pv;else{while(lo-pv>180)lo-=360;while(lo-pv<-180)lo+=360}pv=lo;return PX(lo,q[0])})};
-  for(const l of (vmode()==='air'?[]:S.lanes)){const sp=seaPath(l.from,l.to),scr=unwrapPts(sp.pts);laneScr.set(l.id,{scr,cum:sp.cum,km:sp.cum[sp.cum.length-1]});
-    if(SX){const x=SX;x.beginPath();scr.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.lineJoin="round";x.lineCap="round";
-    if(l.ships.length){x.strokeStyle=paper;x.globalAlpha=.55;x.lineWidth=5*zf;x.stroke();x.strokeStyle=portCol;x.globalAlpha=.95;x.lineWidth=2.2*zf;x.stroke();
-      x.strokeStyle="#FFFFFF";x.globalAlpha=.7;x.lineWidth=.9*zf;x.setLineDash([2*zf,12*zf]);x.stroke();x.setLineDash([])}
-    else{x.strokeStyle=portCol;x.globalAlpha=.4;x.lineWidth=1.4*zf;x.setLineDash([5*zf,5*zf]);x.stroke();x.setLineDash([])}
-    x.globalAlpha=1}}
-  {const used=new Set(S.lanes.flatMap(l=>[l.from,l.to]));
-   for(const pt of (vmode()==='air'?[]:PORTS)){const [px,py]=PX(vlon(pt.lon),pt.lat);if(px<-10||px>W+10||py<-10||py>H+10)continue;const on=used.has(pt.c)||pbl(pt.c)>0,op=portOpen(pt.c),r0=(pbl(pt.c)?5:on?4.2:2.8)*Math.min(zf,1.3);if(pbl(pt.c)){x.beginPath();x.arc(px,py,r0+5,0,7);x.strokeStyle=portCol;x.lineWidth=1.5;x.globalAlpha=.6;x.stroke();x.globalAlpha=1}
-     x.save();x.translate(px,py);x.rotate(Math.PI/4);x.fillStyle=portCol;x.globalAlpha=on?1:op?.75:.3;x.fillRect(-r0,-r0,r0*2,r0*2);if(on){x.lineWidth=1.5;x.strokeStyle=paper;x.strokeRect(-r0,-r0,r0*2,r0*2)}x.restore();x.globalAlpha=1;
-     portHitsTmp.push({port:pt.c,px,py})}}
-  // each route: outbound arc bows one way, return arc bows the other, both following the great circle
-  const arcs=new Map();
-  for(const {r,pts:p} of (vmode()==='sea'?[]:routes)){const sp=p.map(q=>PX(q[0],q[1])),A=sp[0],B=sp[sp.length-1],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1;
-    const bulge=Math.min(L*(rkind(r)==="cargo"?.14:.12),22+L*.07),nx=-dy/L,ny=dx/L,mk=sgn=>sp.map((q,i)=>{const t=i/(sp.length-1),o=Math.sin(Math.PI*t)*bulge*sgn;return [q[0]+nx*o,q[1]+ny*o]});
-    const up=ny>0?-1:1,out=mk(up),back=out.slice().reverse();arcs.set(r.id,{out,back});
-    const g=grounded(r.dest)||grounded(r.from),on=r.planes.length;
-    if(SX){const x=SX;x.beginPath();out.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));
-    x.lineCap="round";x.lineJoin="round";
-    if(on&&!g){x.strokeStyle=paper;x.lineWidth=5*zf;x.globalAlpha=.6;x.stroke();x.globalAlpha=1;
-      const rc=rkind(r)==="cargo"?cargoCol:routeCol,gr=x.createLinearGradient(A[0],A[1],B[0],B[1]);gr.addColorStop(0,acc);gr.addColorStop(.18,rc);gr.addColorStop(1,rc);x.strokeStyle=gr;x.lineWidth=2.3*zf;x.stroke();
-      x.strokeStyle="#FFFFFF";x.globalAlpha=.6;x.lineWidth=.9*zf;x.setLineDash([1.5*zf,13*zf]);x.stroke();x.setLineDash([])}
-    else{x.strokeStyle=g?bad:routeCol;x.lineWidth=1.3*zf;x.setLineDash([5,5]);x.globalAlpha=.5;x.stroke()}
-    x.setLineDash([]);x.globalAlpha=1}}
-  const ph=animDay*6%1;
-  for(const e of S.events){const c=city(e.city);if(!c)continue;const [px,py]=PX(vlon(c.lon),c.lat);
-    x.strokeStyle=e.type==="storm"?bad:e.type==="fest"?warn:mut;x.lineWidth=2;
-    if(e.type==="storm"){x.setLineDash([3,4]);x.lineDashOffset=-animDay*200;x.beginPath();x.arc(px,py,12,0,7);x.stroke();x.setLineDash([])}
-    else{for(let i=0;i<2;i++){const t=(ph+i/2)%1;x.globalAlpha=1-t;x.beginPath();x.arc(px,py,6+t*16,0,7);x.stroke()}x.globalAlpha=1}}
-  for(const b of S.bases){const c=city(b),[px,py]=PX(vlon(c.lon),c.lat);const t=(animDay*4)%1;x.strokeStyle=acc;x.lineWidth=1.5;x.globalAlpha=(1-t)*.8;x.beginPath();x.arc(px,py,6+t*18,0,7);x.stroke();x.globalAlpha=1}
-  x.font="600 11px 'IBM Plex Mono', monospace";x.textBaseline="middle";
-  const shown=new Set([...S.bases,...visRoutes().map(r=>r.dest)]);mapHits=portHitsTmp;
-  for(const c of CITIES){const [px,py]=PX(vlon(c.lon),c.lat);if(px<-10||px>W+10||py<-10||py>H+10)continue;const isB=S.bases.includes(c.c),on=shown.has(c.c),open=isOpen(c.c);
-    const ak=aptKind(c.c);x.beginPath();if(ak==="cargo"&&!isB){const q=isB?6:on?4.4:open?3.2:2.4;x.rect(px-q,py-q,q*2,q*2)}else x.arc(px,py,isB?6:on?4:open?2.8:2,0,7);x.fillStyle=isB?acc:ak==="cargo"?cargoCol:on?(bm()==="cargo"?cargoCol:routeCol):mut;x.globalAlpha=(on?1:open?.7:.35)*(!isB&&!aptTakes(c.c,bm())?.18:1)*(vmode()==='sea'?.22:1);x.fill();
-    if((isB||on)&&vmode()!=='sea'){x.lineWidth=isB?2:1.5;x.strokeStyle=paper;x.stroke()}
-    x.globalAlpha=1;if(vmode()!=='sea')mapHits.push({c:c.c,px,py})}
-  // how many people board at each of your airports today (or tons of cargo at a freight hub)
-  if(vmode()!=='sea'&&S.ui_traf!==false){const items=[];for(const code of shown){const c=city(code),[px,py]=PX(vlon(c.lon),c.lat);if(px<0||px>W||py<0||py>H)continue;const {t}=apStat(code);
-      const k=bm(),v=k==="cargo"?t.cu+t.cd:t.up;if(v<1)continue;items.push({px,py,lab:k==="cargo"?`${niceShort(t.cu+t.cd)}t`:niceShort(t.up),isB:S.bases.includes(code),k})}
-    items.sort((a,b)=>b.isB-a.isB);const boxes=[];x.font="600 10.5px 'IBM Plex Mono', monospace";x.textBaseline="middle";
-    for(const it of items){const tw=x.measureText(it.lab).width+10,bx=it.px+(it.isB?9:6),by=it.py-17,bb=[bx,by,bx+tw,by+15];
-      if(boxes.some(o=>bb[0]<o[2]&&bb[2]>o[0]&&bb[1]<o[3]&&bb[3]>o[1]))continue;boxes.push(bb);
-      x.globalAlpha=.92;x.fillStyle=paper;x.beginPath();if(x.roundRect)x.roundRect(bx,by,tw,15,7);else x.rect(bx,by,tw,15);x.fill();x.globalAlpha=1;
-      x.strokeStyle=it.k==="cargo"?cargoCol:it.isB?acc:routeCol;x.lineWidth=1;x.stroke();x.fillStyle=ink;x.fillText(it.lab,bx+5,by+8)}}
+  /* ---- moving layer ---- */
+  x.clearRect(0,0,W,H);mapHits=[];
+  const laneScr=new Map(),arcs=new Map();
+  if(!air){for(const l of S.lanes){const sp=seaPath(l.from,l.to),ll=seaLL(sp),d=vlon(ll[0][0])-ll[0][0];laneScr.set(l.id,{ll,d,cum:sp.cum,km:sp.cum[sp.cum.length-1],get scr(){return ll.map(q=>PX(q[0]+d,q[1]))}})}
+   const used=new Set(S.lanes.flatMap(l=>[l.from,l.to]));
+   for(const pt of PORTS){const [px,py]=PX(vlon(pt.lon),pt.lat);if(!seen(px,py,10))continue;const lv=pbl(pt.c),on=used.has(pt.c)||lv>0,op=portOpen(pt.c),r0=(lv?5:on?4.2:2.8)*clamp(.45+far*.6,.45,1.05);if(!on&&!sea&&far<.25)continue;
+     if(lv){x.beginPath();x.arc(px,py,r0+4,0,7);x.strokeStyle=portCol;x.lineWidth=1.5;x.globalAlpha=.6;x.stroke();x.globalAlpha=1}
+     x.save();x.translate(px,py);x.rotate(Math.PI/4);x.fillStyle=portCol;x.globalAlpha=on?1:op?.75:.3;x.fillRect(-r0,-r0,r0*2,r0*2);if(on){x.lineWidth=1.5*zf;x.strokeStyle=paper;x.strokeRect(-r0,-r0,r0*2,r0*2)}x.restore();x.globalAlpha=1;
+     mapHits.push({port:pt.c,px,py})}}
+  for(const {r,pts:p} of routes){const E=p[p.length-1],m=(p[0][0]+E[0])/2,d=vlon(m)-m;arcs.set(r.id,bowOf(PX(p[0][0]+d,p[0][1]),PX(E[0]+d,E[1]),rkind(r)==="cargo"))}
+  const ph=animDay*6%1,rs=.45+.55*far;
+  for(const e of S.events){const c=city(e.city);if(!c)continue;const [px,py]=PX(vlon(c.lon),c.lat);if(!seen(px,py,24))continue;
+    x.strokeStyle=e.type==="storm"?bad:e.type==="fest"?warn:mut;x.lineWidth=2*rs;
+    if(e.type==="storm"){x.setLineDash([3,4]);x.lineDashOffset=-animDay*200;x.beginPath();x.arc(px,py,12*rs,0,7);x.stroke();x.setLineDash([])}
+    else{for(let i=0;i<2;i++){const t=(ph+i/2)%1;x.globalAlpha=1-t;x.beginPath();x.arc(px,py,(6+t*16)*rs,0,7);x.stroke()}x.globalAlpha=1}}
+  for(const b of S.bases){const c=city(b),[px,py]=PX(vlon(c.lon),c.lat);const t=(animDay*4)%1;x.strokeStyle=acc;x.lineWidth=1.5;x.globalAlpha=(1-t)*.8;x.beginPath();x.arc(px,py,(6+t*18)*rs,0,7);x.stroke();x.globalAlpha=1}
+  const shown=new Set([...S.bases,...routes.map(o=>o.r.dest)]);if(selCity)shown.add(selCity);
+  if(!sea||far>.25){const vis=airportsToShow(shown,sc),groups=new Map(),top=[];
+    for(const c of CITIES){if(!vis.has(c.c))continue;const [px,py]=PX(vlon(c.lon),c.lat);if(!seen(px,py,10))continue;if(!sea)mapHits.push({c:c.c,px,py});
+      const isB=S.bases.includes(c.c),on=isB||shown.has(c.c),open=isOpen(c.c),cg=aptKind(c.c)==="cargo";
+      const q=isB?3.4+2.6*far:on?1.9+2.1*far:open?1+1.8*far:.9+1.1*far,col=isB?acc:cg||(on&&bm()==="cargo")?cargoCol:on?routeCol:mut,al=(on?1:open?.7:.4)*(!isB&&!aptTakes(c.c,bm())?.18:1)*(sea?.22:1);
+      if(on&&!sea){top.push([px,py,q,col,al,isB,cg]);continue}
+      const gk=col+"|"+al;let P=groups.get(gk);if(!P)groups.set(gk,P={col,al,p:new Path2D()});if(cg&&!isB)P.p.rect(px-q,py-q,q*2,q*2);else{P.p.moveTo(px+q,py);P.p.arc(px,py,q,0,7)}}
+    for(const P of groups.values()){x.fillStyle=P.col;x.globalAlpha=P.al;x.fill(P.p)}
+    for(const [px,py,q,col,al,isB,cg] of top){x.beginPath();if(cg&&!isB)x.rect(px-q,py-q,q*2,q*2);else x.arc(px,py,q,0,7);x.fillStyle=col;x.globalAlpha=al;x.fill();x.lineWidth=(isB?2:1.5)*rs;x.strokeStyle=paper;x.stroke()}
+    x.globalAlpha=1}
   // locked regions: a label per region, nudged up/down so none overlap; if there is no room it shrinks to a small lock pin
   x.font=`600 ${W<520?11:12}px 'IBM Plex Sans Thai', sans-serif`;x.textBaseline="middle";
   {const placed=[],hit=(a)=>placed.some(o=>a[0]<o[2]&&a[2]>o[0]&&a[1]<o[3]&&a[3]>o[1]);
@@ -4728,76 +4753,82 @@ function drawMap(){
     const lab=`${R.n} ${money(regionCost(R),true)}`,tw=x.measureText(lab).width+16;let spot=null;
     for(const dy of [0,24,-24,48,-48]){const cx0=clamp(px,tw/2+4,W-tw/2-(W<520?54:8)),b=[cx0-tw/2-2,py+dy-12,cx0+tw/2+2,py+dy+12];if(b[1]<2||b[3]>H-2)continue;if(!hit(b)){spot={cx:cx0,cy:py+dy,b};break}}
     if(spot){placed.push(spot.b);
-      if(spot.cy!==py){x.strokeStyle=cssv("--border");x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(spot.cx,spot.cy);x.stroke();x.fillStyle=mut;x.beginPath();x.arc(px,py,2.2,0,7);x.fill()}
+      if(spot.cy!==py){x.strokeStyle=brd;x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(spot.cx,spot.cy);x.stroke();x.fillStyle=mut;x.beginPath();x.arc(px,py,2.2,0,7);x.fill()}
       x.fillStyle=paper;x.globalAlpha=.95;x.beginPath();if(x.roundRect)x.roundRect(spot.cx-tw/2,spot.cy-11,tw,22,11);else x.rect(spot.cx-tw/2,spot.cy-11,tw,22);x.fill();
-      x.globalAlpha=1;x.strokeStyle=cssv("--border");x.lineWidth=1;x.stroke();x.fillStyle=ink;x.fillText(lab,spot.cx-tw/2+8,spot.cy+.5);
+      x.globalAlpha=1;x.strokeStyle=brd;x.lineWidth=1;x.stroke();x.fillStyle=ink;x.fillText(lab,spot.cx-tw/2+8,spot.cy+.5);
       mapHits.push({reg:R.id,px:spot.cx,py:spot.cy,hw:tw/2})}
     else{const b=[px-12,py-12,px+12,py+12];placed.push(b);
-      x.fillStyle=paper;x.globalAlpha=.95;x.beginPath();x.arc(px,py,11,0,7);x.fill();x.globalAlpha=1;x.strokeStyle=cssv("--border");x.lineWidth=1;x.stroke();
-      x.textAlign="center";x.fillText("×",px,py+.5);x.textAlign="left";mapHits.push({reg:R.id,px,py,hw:12})}}}
+      x.fillStyle=paper;x.globalAlpha=.95;x.beginPath();x.arc(px,py,11,0,7);x.fill();x.globalAlpha=1;x.strokeStyle=brd;x.lineWidth=1;x.stroke();
+      x.fillStyle=ink;x.fillRect(px-3.6,py-.8,7.2,5.2);x.strokeStyle=ink;x.lineWidth=1.3;x.beginPath();x.arc(px,py-1,2.4,Math.PI,0);x.stroke();mapHits.push({reg:R.id,px,py,hw:12})}}}
   // ships: sail at real speed along the lane, then sit in port while loading
-  shipsAtSea=0;{const HULL=new Path2D("M11 0C10-1.3 8.3-2.2 6.2-2.2H-9.2Q-10.4-2.2-10.4-1V1Q-10.4 2.2-9.2 2.2H6.2C8.3 2.2 10 1.3 11 0Z"),DECK=new Path2D("M7.4-1.7H-8.4V1.7H7.4Z"),BRG=new Path2D("M-7.6-1.8H-9.2V1.8H-7.6Z");
-   const at=(o,t)=>{const k=clamp(t,0,1)*o.km;let i=1;while(i<o.cum.length-1&&o.cum[i]<k)i++;const a=o.scr[i-1],b=o.scr[i],u=(k-o.cum[i-1])/((o.cum[i]-o.cum[i-1])||1);return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]};
+  shipsAtSea=0;{
+   const at=(o,t)=>{const k=clamp(t,0,1)*o.km;let i=1;while(i<o.cum.length-1&&o.cum[i]<k)i++;const a=o.ll[i-1],b=o.ll[i],u=(k-o.cum[i-1])/((o.cum[i]-o.cum[i-1])||1);return PX(a[0]+(b[0]-a[0])*u+o.d,a[1]+(b[1]-a[1])*u)};
    for(const l of S.lanes){const o=laneScr.get(l.id);if(!o)continue;
      l.ships.forEach((id,i)=>{const sh=shipById(id);if(!sh||sh.down>S.day)return;const m=shipM(sh.m),Ld=legDaysS(m,o.km),sail=sailDays(m,o.km)/Ld;
-       const t0=animDay/Ld+(sh.off||0),leg=Math.floor(t0),f=t0-leg,back=leg%2===1,len=(8+Math.sqrt(m.teu)/9)*zp*(vmode()==='sea'?1.3:1),sz=len/20;let pos,ang;
+       const t0=animDay/Ld+(sh.off||0),leg=Math.floor(t0),f=t0-leg,back=leg%2===1,len=(8+Math.sqrt(m.teu)/9)*zp*(sea?1.3:1),sz=len/20;let pos,ang;
        if(sh.waiting&&sh.wport&&(sh.wport===l.from||sh.wport===l.to)){const pc=port(sh.wport),[px,py]=PX(vlon(pc.lon),pc.lat);pos=[px+7*zp+i*3,py+5*zp];ang=0}   // waiting for cargo: stays in port
-       else if(f<sail){shipsAtSea++;const e=f/sail,t=back?1-e:e;pos=at(o,t);const nx=at(o,t+(back?-.004:.004));ang=Math.atan2(nx[1]-pos[1],nx[0]-pos[0]);
-         x.strokeStyle=paper;x.lineWidth=1.2;x.globalAlpha=.5;for(let j=1;j<=3;j++){const pp=at(o,t-(back?-1:1)*.006*j);x.beginPath();x.arc(pp[0],pp[1],.8+j*.5,0,7);x.stroke()}x.globalAlpha=1}
+       else if(f<sail){shipsAtSea++;const e=f/sail,t=back?1-e:e;pos=at(o,t);if(!seen(pos[0],pos[1],30))return;const nx=at(o,t+(back?-.004:.004));ang=Math.atan2(nx[1]-pos[1],nx[0]-pos[0]);
+         if(far>.2){x.strokeStyle=paper;x.lineWidth=1.2;x.globalAlpha=.5;for(let j=1;j<=3;j++){const pp=at(o,t-(back?-1:1)*.006*j);x.beginPath();x.arc(pp[0],pp[1],.8+j*.5,0,7);x.stroke()}x.globalAlpha=1}}
        else{const pc=port(back?l.from:l.to),[px,py]=PX(vlon(pc.lon),pc.lat);pos=[px+7*zp+i*3,py+5*zp];ang=0}
-       x.save();x.translate(...pos);x.rotate(ang);x.scale(sz,sz);x.lineWidth=2.2/sz;x.strokeStyle=paper;x.lineJoin="round";x.stroke(HULL);
-       x.fillStyle=m.reefer||m.roro?"#E9EDF2":"#26313F";x.fill(HULL);x.lineWidth=.25;x.strokeStyle="rgba(20,34,52,.5)";x.stroke(HULL);
+       if(!seen(pos[0],pos[1],30))return;
+       x.save();x.translate(...pos);x.rotate(ang);x.scale(sz,sz);x.lineWidth=2.2/sz*rs;x.strokeStyle=paper;x.lineJoin="round";x.stroke(SHIP_HULL);
+       x.fillStyle=m.reefer||m.roro?"#E9EDF2":"#26313F";x.fill(SHIP_HULL);x.lineWidth=.25;x.strokeStyle="rgba(20,34,52,.5)";x.stroke(SHIP_HULL);
        const lv=S.livery,bx=m.deep?2.6:-8.2;   // bridge: aft on most ships, forward on the big ones
-       if(m.roro){x.fillStyle="#F7F9FB";x.fill(DECK);x.fillStyle=lv.tail;x.fillRect(-7,-.35,12,.7)}
+       if(m.roro){x.fillStyle="#F7F9FB";x.fill(SHIP_DECK);x.fillStyle=lv.tail;x.fillRect(-7,-.35,12,.7)}
        else{const cc=m.reefer?["#F7F9FB","#E3EAF1"]:[lv.tail,lv.stripe,"#C2CBD5","#8C99A9","#B5473A"];let k=(id*7)%5;
          for(let bxx=-6.6;bxx<6.2;bxx+=1.35){if(Math.abs(bxx-bx-.6)<1.4)continue;for(const yy of [-1.65,-.05]){x.fillStyle=cc[k++%cc.length];x.fillRect(bxx,yy,1.18,1.55)}}}
        x.fillStyle="#FFFFFF";x.fillRect(bx,-1.9,1.4,3.8);x.fillStyle="#2E4762";x.fillRect(bx+1.05,-1.7,.25,3.4);
        x.fillStyle=lv.tail;x.fillRect(m.deep?-8.6:bx-1,-.55,.9,1.1);x.restore()})}}
   routeArcs=arcs;laneScrG=laneScr;
-  if(pop&&pop.type==="lane"){const o=laneScr.get(pop.id);if(o){x.beginPath();o.scr.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.lineCap="round";x.lineJoin="round";
-    x.strokeStyle=portCol;x.globalAlpha=.3+.25*Math.sin(performance.now()/260);x.lineWidth=10*zf;x.stroke();x.globalAlpha=1;x.strokeStyle=paper;x.lineWidth=2*zf;x.stroke()}}
-  if(pop&&pop.type==="route"){const a=arcs.get(pop.id);if(a){x.beginPath();a.out.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.lineCap="round";x.lineJoin="round";
-    x.strokeStyle=acc;x.globalAlpha=.35+.25*Math.sin(performance.now()/260);x.lineWidth=9*zf;x.stroke();x.globalAlpha=1;x.strokeStyle=paper;x.lineWidth=2*zf;x.stroke()}}
-  // aircraft: each slot = flight time + 1.2 h on the ground, following the real schedule clock
-  const onPath=(pts,t)=>{const f=clamp(t,0,1)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(f)),u=f-i;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*u,pts[i][1]+(pts[i+1][1]-pts[i][1])*u]};
-  const parked=new Map();airborne=0;
-  for(const {r} of (vmode()==='sea'?[]:routes)){if(grounded(r.dest)||grounded(r.from))continue;const d=rd(r),ar=arcs.get(r.id),plan=calcH(r).plan;
+  const pulse=(P,col,a0)=>{x.beginPath();P.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.lineCap="round";x.lineJoin="round";
+    x.strokeStyle=col;x.globalAlpha=a0+.25*Math.sin(now/260);x.lineWidth=9*zf;x.stroke();x.globalAlpha=1;x.strokeStyle=paper;x.lineWidth=2*zf;x.stroke()};
+  if(pop&&pop.type==="lane"){const o=laneScr.get(pop.id);if(o)pulse(o.scr,portCol,.3)}
+  if(pop&&pop.type==="route"){const a=arcs.get(pop.id);if(a)pulse(a.out,acc,.35)}
+  // aircraft: each slot = flight time + 1.2 h on the ground, following the real schedule clock.
+  // Zoomed far out only the first one or two of each route are drawn, and none on the ground, so hubs stay readable
+  const parked=new Map(),perRoute=far<.12?1:far<.35?2:1e9,ground=far>.3;airborne=0;
+  for(const {r} of routes){if(grounded(r.dest)||grounded(r.from))continue;const d=rd(r),ar=arcs.get(r.id),plan=calcH(r).plan;let nth=0;
     r.planes.forEach(id=>{const pl=plane(id);if(!pl||pl.down>S.day)return;const m=model(pl.m),L=plan.get(pl.id)||legsFor(m,d);
-      const fly=flyFrac(m,d,L),kind=aircraftKind(m),t0=legPhase(pl,L,fly,animDay),leg=Math.floor(t0),f=t0-leg,back=leg%2===1;
-      if(f>fly){const at=back?r.from:r.dest;parked.set(at,(parked.get(at)||[]).concat([[kind,m]]));return}
-      const e=f/fly,R=.1,vm=1/(1-R),s=e<R?vm*e*e/(2*R):e>1-R?1-vm*(1-e)*(1-e)/(2*R):vm*(e-R/2),path=back?ar.back:ar.out;
-      const pos=onPath(path,s),a0=onPath(path,Math.max(0,Math.min(s,.985)-.012)),a1=onPath(path,Math.min(1,Math.max(s,.015)+.012)),ang=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]);
-      const alt=clamp(Math.min(e/.14,(1-e)/.14),0,1),col=m.seats?S.livery.tail:cargoCol;
-      x.lineCap="round";x.strokeStyle=col;x.lineWidth=1.6*zp;let prv=pos;
-      for(let j=1;j<=12;j++){const pp=onPath(path,s-j*.006);x.globalAlpha=.3*(1-j/13)*alt;x.beginPath();x.moveTo(...prv);x.lineTo(...pp);x.stroke();prv=pp}
-      airborne++;x.globalAlpha=1;drawAircraft(x,pos,ang,kind,(.62+.4*alt)*(tab==="map"?1.1:1)*zp,col,paper,alt)})}
-  for(const [code,list] of parked){const c=city(code),[px,py]=PX(vlon(c.lon),c.lat);
-    const n=Math.min(list.length,3);list.slice(0,n).forEach(([kind,m],i)=>{
-      drawAircraft(x,[px+(i-(n-1)/2)*12*zp,py+12*zp],-Math.PI/2,kind,.5*zp,m.seats?S.livery.tail:cargoCol,paper,0)})}
+      const fly=flyFrac(m,d,L),t0=legPhase(pl,L,fly,animDay),leg=Math.floor(t0),f=t0-leg,back=leg%2===1,mine=nth++<perRoute;
+      if(f>fly){if(ground){const at=back?r.from:r.dest,l=parked.get(at);if(l)l.push(m);else parked.set(at,[m])}return}
+      airborne++;if(!mine)return;
+      const e=f/fly,R=.1,vm=1/(1-R),s=e<R?vm*e*e/(2*R):e>1-R?1-vm*(1-e)*(1-e)/(2*R):vm*(e-R/2),T=u=>clamp(back?1-u:u,0,1),pos=ar.at(T(s));if(!seen(pos[0],pos[1],40))return;
+      const ang=ar.dir(T(s))+(back?Math.PI:0),alt=clamp(Math.min(e/.14,(1-e)/.14),0,1),col=m.seats?S.livery.tail:cargoCol;
+      if(far>.12){x.lineCap="round";x.strokeStyle=col;x.lineWidth=1.6*zp;let prv=pos;
+        for(let j=1;j<=3;j++){const pp=ar.at(T(Math.max(0,s-j*.022)));x.globalAlpha=.26*(1-(j-1)/3)*alt;x.beginPath();x.moveTo(prv[0],prv[1]);x.lineTo(pp[0],pp[1]);x.stroke();prv=pp}x.globalAlpha=1}
+      stampAircraft(x,pos,ang,m,(.62+.4*alt)*(tab==="map"?1.1:1)*zp,col,paper,alt)})}
+  for(const [code,list] of parked){const c=city(code),[px,py]=PX(vlon(c.lon),c.lat);if(!seen(px,py,30))continue;
+    const n=Math.min(list.length,3);list.slice(0,n).forEach((m,i)=>stampAircraft(x,[px+(i-(n-1)/2)*12*zp,py+12*zp],-Math.PI/2,m,.5*zp,m.seats?S.livery.tail:cargoCol,paper,0))}
+  // how many people board at each of your airports today (or tons of cargo at a freight hub); far out only the busiest few
+  if(!sea&&S.ui_traf!==false){const items=[];for(const code of shown){const c=city(code),[px,py]=PX(vlon(c.lon),c.lat);if(px<0||px>W||py<0||py>H)continue;const t=(S.apT||{})[code]||{},
+      kk=bm(),v=kk==="cargo"?(t.cu||0)+(t.cd||0):t.up||0;if(v<1)continue;items.push({px,py,v,lab:kk==="cargo"?`${niceShort(v)}t`:niceShort(v),isB:S.bases.includes(code),k:kk})}
+    items.sort((a,b)=>b.isB-a.isB||b.v-a.v);const boxes=[],most=far<.12?3:far<.35?7:40;x.font="600 10.5px 'IBM Plex Mono', monospace";x.textBaseline="middle";
+    for(const it of items){if(boxes.length>=most)break;const tw=x.measureText(it.lab).width+10,bx=it.px+(it.isB?9:6),by=it.py-17,bb=[bx,by,bx+tw,by+15];
+      if(boxes.some(o=>bb[0]<o[2]&&bb[2]>o[0]&&bb[1]<o[3]&&bb[3]>o[1]))continue;boxes.push(bb);
+      x.globalAlpha=.92;x.fillStyle=paper;x.beginPath();if(x.roundRect)x.roundRect(bx,by,tw,15,7);else x.rect(bx,by,tw,15);x.fill();x.globalAlpha=1;
+      x.strokeStyle=it.k==="cargo"?cargoCol:it.isB?acc:routeCol;x.lineWidth=1;x.stroke();x.fillStyle=ink;x.fillText(it.lab,bx+5,by+8)}}
   // reserve depots that hold reserves, and reserves travelling to / from them (no line, only the aircraft or ship moving)
   {const used=new Set([...S.fleet.map(p=>p.reserve),...S.ships.map(sh=>sh.reserve)].filter(Boolean));
-   for(const d of DEPOTS){if(!used.has(d.id)||(d.kind==="air"?vmode()==='sea':vmode()==='air'))continue;const [px,py]=PX(vlon(d.lon),d.lat);mapHits.push({dep:d.id,px,py});
+   for(const d of DEPOTS){if(!used.has(d.id)||(d.kind==="air"?sea:air))continue;const [px,py]=PX(vlon(d.lon),d.lat);mapHits.push({dep:d.id,px,py});
      x.fillStyle=paper;x.strokeStyle=d.kind==="air"?acc:portCol;x.lineWidth=1.6;x.beginPath();if(x.roundRect)x.roundRect(px-7,py-7,14,14,4);else x.rect(px-7,py-7,14,14);x.fill();x.stroke();
      x.font="10px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle=ink;x.fillText("S",px,py+.5);x.textAlign="start";
      const n=d.kind==="air"?rsvPlanesAt(d.id).filter(p=>!p.route&&!p.fer).length:rsvShipsAt(d.id).filter(sh=>!sh.lane&&!sh.fer).length;
      if(n){x.font="600 10px 'IBM Plex Mono', monospace";x.lineWidth=3;x.strokeStyle=paper;x.strokeText(String(n),px+9,py-7);x.fillStyle=ink;x.fillText(String(n),px+9,py-7)}}
-   if(vmode()!=='sea')for(const p of S.fleet){const f=p.fer;if(!f)continue;const m=model(p.m),u=clamp((animDay-f.t0)/((f.t1-f.t0)||1),0,1),pts=gcPath(f.a,f.b).map(q=>PX(q[0],q[1]));
-     const pos=onPath(pts,u),a0=onPath(pts,Math.max(0,u-.01)),a1=onPath(pts,Math.min(1,u+.01)),ang=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]);
-     drawAircraft(x,pos,ang,aircraftKind(m),.62*(tab==="map"?1.1:1)*zp,m.seats?S.livery.tail:cargoCol,paper,1)}
-   if(vmode()!=='air'){const HULL2=new Path2D("M11 0C10-1.3 8.3-2.2 6.2-2.2H-9.2Q-10.4-2.2-10.4-1V1Q-10.4 2.2-9.2 2.2H6.2C8.3 2.2 10 1.3 11 0Z");
-     for(const sh of S.ships){const f=sh.fer;if(!f||f.pts.length<2)continue;const m=shipM(sh.m),scr=unwrapPts(f.pts),cum=[0];for(let i=1;i<scr.length;i++)cum.push(cum[i-1]+Math.hypot(scr[i][0]-scr[i-1][0],scr[i][1]-scr[i-1][1]));
+   if(!sea)for(const p of S.fleet){const f=p.fer;if(!f)continue;const m=model(p.m),u=clamp((animDay-f.t0)/((f.t1-f.t0)||1),0,1),pts=gcPath(f.a,f.b),a=pts[0],b=pts[pts.length-1],mid=(a[0]+b[0])/2,d=vlon(mid)-mid,A=PX(a[0]+d,a[1]),B=PX(b[0]+d,b[1]);
+     stampAircraft(x,[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u],Math.atan2(B[1]-A[1],B[0]-A[0]),m,.62*(tab==="map"?1.1:1)*zp,m.seats?S.livery.tail:cargoCol,paper,1)}
+   if(!air)for(const sh of S.ships){const f=sh.fer;if(!f||f.pts.length<2)continue;let pv=vlon(f.pts[0][1]);const m=shipM(sh.m),scr=f.pts.map(q=>{let lo=q[1];while(lo-pv>180)lo-=360;while(lo-pv<-180)lo+=360;pv=lo;return PX(lo,q[0])}),cum=[0];for(let i=1;i<scr.length;i++)cum.push(cum[i-1]+Math.hypot(scr[i][0]-scr[i-1][0],scr[i][1]-scr[i-1][1]));
        const tot=cum[cum.length-1]||1,u=clamp((animDay-f.t0)/((f.t1-f.t0)||1),0,1),k=u*tot;let i=1;while(i<cum.length-1&&cum[i]<k)i++;
        const A=scr[i-1],B=scr[i],w=(k-cum[i-1])/((cum[i]-cum[i-1])||1),pos=[A[0]+(B[0]-A[0])*w,A[1]+(B[1]-A[1])*w],ang=Math.atan2(B[1]-A[1],B[0]-A[0]),sz=(8+Math.sqrt(m.teu)/9)*zp/20;
-       x.save();x.translate(...pos);x.rotate(ang);x.scale(sz,sz);x.lineWidth=2.2/sz;x.strokeStyle=paper;x.stroke(HULL2);x.fillStyle=m.reefer||m.roro?"#E9EDF2":"#26313F";x.fill(HULL2);x.restore()}}}
-  // landing payouts float up from the arrival airport
-  const tnow=performance.now();floaters=floaters.filter(f=>tnow-f.t0<1600);
-  x.font="600 11px 'IBM Plex Mono', monospace";x.textBaseline="middle";
-  for(const f of floaters){const c=f.p?port(f.p):city(f.c),[px,py]=PX(vlon(c.lon),c.lat),u=(tnow-f.t0)/1600,txt=(f.v>=0?"+":"")+money(f.v,true);
-    x.globalAlpha=1-u*u;x.lineWidth=3;x.strokeStyle=paper;x.strokeText(txt,px+8,py-12-u*22);x.fillStyle=cssv(f.v>=0?"--good":"--bad");x.fillText(txt,px+8,py-12-u*22)}
+       x.save();x.translate(...pos);x.rotate(ang);x.scale(sz,sz);x.lineWidth=2.2/sz*rs;x.strokeStyle=paper;x.stroke(SHIP_HULL);x.fillStyle=m.reefer||m.roro?"#E9EDF2":"#26313F";x.fill(SHIP_HULL);x.restore()}}
+  // landing payouts float up from the arrival airport; when several land together only the ones with room are written
+  floaters=floaters.filter(f=>now-f.t0<1600);
+  x.font="600 11px 'IBM Plex Mono', monospace";x.textBaseline="middle";const fb=[];
+  for(const f of floaters.slice().reverse()){const c=f.p?port(f.p):city(f.c),[px,py]=PX(vlon(c.lon),c.lat),u=(now-f.t0)/1600,y=py-12-u*22;if(!seen(px,y,20)||fb.some(o=>Math.abs(o[0]-px)<58&&Math.abs(o[1]-y)<13))continue;fb.push([px,y]);const txt=(f.v>=0?"+":"")+money(f.v,true);
+    x.globalAlpha=1-u*u;x.lineWidth=3;x.strokeStyle=paper;x.strokeText(txt,px+8,y);x.fillStyle=mcss(f.v>=0?"--good":"--bad");x.fillText(txt,px+8,y)}
   x.globalAlpha=1;
   // selected airport: highlight ring + one label
   const hit=selCity&&mapHits.find(h=>h.c===selCity);
-  if(hit){const t=(performance.now()/900)%1;x.strokeStyle=acc;x.lineWidth=2;x.globalAlpha=1-t;x.beginPath();x.arc(hit.px,hit.py,8+t*14,0,7);x.stroke();x.globalAlpha=1;
+  if(hit){const t=(now/900)%1;x.strokeStyle=acc;x.lineWidth=2;x.globalAlpha=1-t;x.beginPath();x.arc(hit.px,hit.py,8+t*14,0,7);x.stroke();x.globalAlpha=1;
     x.beginPath();x.arc(hit.px,hit.py,9,0,7);x.stroke();
     const c=city(selCity),lab=`${c.c} ${c.n}`;x.font="600 12px 'IBM Plex Sans Thai', sans-serif";const tw=x.measureText(lab).width+14;
     let lx=clamp(hit.px-tw/2,4,W-tw-4),ly=hit.py-34;if(ly<4)ly=hit.py+16;
@@ -4845,7 +4876,7 @@ function frame0(now){
   if(S&&now-(frame.sn||0)>10000){frame.sn=now;S.seen=Date.now();save()}
   if(S&&pendingDec&&!sheetFn&&!S.over){const d=pendingDec;pendingDec=null;openDecision(d)}
   if(S&&tab==="money"&&!sheetFn&&now-(frame.lt||0)>400){frame.lt=now;const tp=$("#todayp");if(tp)tp.innerHTML=todayHTML()}
-  if(S){animDay=S.day+acc/DAY_MS;if(!afk&&tab==="home"&&now-(frame.lb||0)>=110){frame.lb=now;liveBoard()}if(!afk&&(tab==="home"||tab==="map")&&$("#map")&&now-(frame.dm||0)>=mapGap()){frame.dm=now;const t0=performance.now();drawMap();MAPT.ema=MAPT.ema*.9+(performance.now()-t0)*.1}
+  if(S){animDay=S.day+acc/DAY_MS;if(!afk&&tab==="home"&&now-(frame.lb||0)>=110){frame.lb=now;liveBoard()}if(!afk&&(tab==="home"||tab==="map")&&$("#map")&&now-(frame.dm||0)>=(now-mapBusy<250?0:mapGap())){frame.dm=now;const t0=performance.now();mapBuilt=false;drawMap();if(!mapBuilt)MAPT.ema=MAPT.ema*.9+(performance.now()-t0)*.1}
     if(tab==="map"&&now-(frame.hl||0)>500){frame.hl=now;const hd=$("#maphud");if(hd)hd.innerHTML=mapHudHTML()}
     const dt2=$("#dt");if(dt2){const mins=Math.floor((acc/DAY_MS)*1440/5)*5,tx=_T`${dateOf(S.day)} · ${String(mins/60|0).padStart(2,"0")}:${String(mins%60).padStart(2,"0")} น.`;if(dt2.textContent!==tx)dt2.textContent=tx}
     const cs=$("#cs");if(cs){dispCash+=(S.cash-dispCash)*Math.min(1,dt/180);if(Math.abs(S.cash-dispCash)<1)dispCash=S.cash;cs.textContent=money(dispCash);cs.className="v "+(S.cash<0?"bad":"")}}

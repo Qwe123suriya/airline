@@ -3204,6 +3204,8 @@ var EN_DICT={
 "การบิน":"Airline",
 "ประหยัดน้ำมัน":"Fuel-saving",
 "ดาวน์โหลดไฟล์เซฟ":"Download save file",
+"แผนที่ตอนซูมออกดูง่ายขึ้น: จุดสนามบิน เครื่องบิน และตัวเลขเล็กลงตามการซูม สนามบินที่เบียดกันแสดงเฉพาะแห่งใหญ่ ซูมเข้าแล้วขึ้นครบ":"The map is easier to read when zoomed out: airport dots, aircraft and numbers shrink with the zoom, and where airports crowd together only the biggest shows. Zoom in to see them all",
+"เลื่อนและซูมแผนที่ลื่นขึ้น โดยเฉพาะตอนมีหลายเส้นทาง ขอบแผนที่ไม่หายระหว่างลาก · เปิดครบทุกภูมิภาคแล้ว หมอกจะหายไปทั้งแผนที่":"Dragging and zooming the map is smoother, especially with many routes, and the edges no longer go blank while you drag · once every region is open, the fog is gone from the whole map",
 "แห่งอนาคต · เครื่องไฟฟ้า 90 ที่นั่ง ค่าบินแทบเป็นศูนย์ แต่บินได้ใกล้":"Future · Electric, 90 seats, almost no flying cost, but short range",
 "แห่งอนาคต · ความเร็วเหนือเสียง 2,100 กม./ชม. บินเส้นไกลได้หลายเที่ยวต่อวัน":"Future · Supersonic 2,100 km/h, several long-haul trips a day",
 "แห่งอนาคต · ไฮเปอร์โซนิก 5,000 กม./ชม. ข้ามโลกในไม่กี่ชั่วโมง":"Future · Hypersonic 5,000 km/h, across the world in a few hours",
